@@ -30,6 +30,15 @@ body:has(.storefront-cookie) .storefront-advisor-panel { bottom: calc(var(--cook
 .dn-marquee { animation: dn-marquee 40s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .dn-marquee { animation: none; } }
 
+/* Slider « Nos coups de cœur » : défilement continu, en pause au survol ou au focus.
+   Sans animation (mouvement réduit), la bande devient défilable à la main. */
+.dn-slider:hover .dn-marquee,
+.dn-slider:focus-within .dn-marquee { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .dn-slider { overflow-x: auto; }
+  .dn-slider-dup { display: none; }
+}
+
 /* Tunnel de paiement concentré : seuls le formulaire et le récapitulatif restent visibles. */
 body[data-checkout-focus="1"] #ndkcp-15,
 body[data-checkout-focus="1"] #header,
