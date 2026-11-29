@@ -234,8 +234,9 @@ export default function RootLayout({
           <FirebaseClientProvider>
             <CartProvider>
               <WishlistProvider>
+                {/* Le bandeau défile avec la page ; seul l'en-tête reste fixé en haut. */}
+                <AnnouncementBar />
                 <div className="relative lg:sticky top-0 z-40 w-full">
-                  <AnnouncementBar />
                   <Header />
                 </div>
                 <main className="flex-1">{children}</main>
