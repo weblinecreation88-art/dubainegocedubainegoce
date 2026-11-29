@@ -1,67 +1,87 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
-type HeroVideoProps = {
+type HeroClip = {
+  src: string;
   poster: string;
-  videoDesktop?: string;
-  videoMobile?: string;
+  alt: string;
 };
 
+type HeroVideoProps = {
+  clips: HeroClip[];
+};
+
+type Mode = 'desktop' | 'mobile' | null;
+
 /**
- * Hero plein écran noir & blanc. Le poster (image) est l'élément LCP ;
- * la vidéo n'est chargée qu'après le chargement complet de la page,
- * et jamais si l'utilisateur a demandé à réduire les animations.
+ * Hero plein écran : les clips (verticaux) sont côte à côte sur desktop
+ * et s'enchaînent l'un après l'autre sur mobile. Les posters (images)
+ * sont l'élément LCP ; les vidéos ne sont chargées qu'après le chargement
+ * complet de la page, et jamais si l'utilisateur a demandé à réduire les animations.
  */
-export function HeroVideo({ poster, videoDesktop, videoMobile }: HeroVideoProps) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [src, setSrc] = useState<string | null>(null);
-  const [playing, setPlaying] = useState(false);
+export function HeroVideo({ clips }: HeroVideoProps) {
+  const [mode, setMode] = useState<Mode>(null);
+  const [active, setActive] = useState(0);
+  const [playing, setPlaying] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
-    if (!videoDesktop && !videoMobile) return;
+    if (!clips.length) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const pick = () => {
-      const mobile = window.matchMedia('(max-width: 480px)').matches;
-      setSrc((mobile && videoMobile) || videoDesktop || videoMobile || null);
+    const mq = window.matchMedia('(min-width: 768px)');
+    const pick = () => setMode(mq.matches ? 'desktop' : 'mobile');
+    const start = () => {
+      pick();
+      mq.addEventListener('change', pick);
     };
-    if (document.readyState === 'complete') pick();
-    else window.addEventListener('load', pick, { once: true });
-    return () => window.removeEventListener('load', pick);
-  }, [videoDesktop, videoMobile]);
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+    return () => {
+      window.removeEventListener('load', start);
+      mq.removeEventListener('change', pick);
+    };
+  }, [clips.length]);
 
-  useEffect(() => {
-    if (src && videoRef.current) {
-      videoRef.current.play().catch(() => {});
-    }
-  }, [src]);
+  const markPlaying = (i: number) => setPlaying((p) => (p[i] ? p : { ...p, [i]: true }));
 
   return (
     <section className="storefront-hero relative w-full h-[calc(100svh-97px)] lg:h-[calc(100svh-110px)] min-h-[520px] bg-black text-white overflow-hidden">
-      <Image
-        src={poster}
-        alt="Flacon de parfum ambré tournant sur un socle noir"
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover"
-      />
-      {src && (
-        <video
-          ref={videoRef}
-          src={src}
-          muted
-          loop
-          playsInline
-          autoPlay
-          preload="none"
-          aria-hidden="true"
-          onPlaying={() => setPlaying(true)}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${playing ? 'opacity-100' : 'opacity-0'}`}
-        />
-      )}
+      <div className="absolute inset-0 grid grid-cols-1 md:grid-cols-2">
+        {clips.map((clip, i) => {
+          // Mobile : un seul panneau, dont la vidéo enchaîne les clips.
+          const showVideo = mode === 'desktop' || (mode === 'mobile' && i === 0);
+          const videoSrc = mode === 'mobile' ? clips[active].src : clip.src;
+          return (
+            <div key={clip.src} className={`relative overflow-hidden ${i === 0 ? '' : 'hidden md:block'}`}>
+              <Image
+                src={clip.poster}
+                alt={clip.alt}
+                fill
+                priority={i === 0}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="object-cover"
+              />
+              {showVideo && (
+                <video
+                  key={videoSrc}
+                  src={videoSrc}
+                  muted
+                  loop={mode === 'desktop' || clips.length === 1}
+                  playsInline
+                  autoPlay
+                  preload="auto"
+                  aria-hidden="true"
+                  onPlaying={() => markPlaying(i)}
+                  onEnded={() => setActive((a) => (a + 1) % clips.length)}
+                  className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${playing[i] ? 'opacity-100' : 'opacity-0'}`}
+                />
+              )}
+            </div>
+          );
+        })}
+      </div>
       <div className="absolute inset-0 bg-black/45" aria-hidden="true" />
 
       <div className="relative z-10 h-full container mx-auto px-5 sm:px-8 flex flex-col items-center justify-center text-center py-10">
