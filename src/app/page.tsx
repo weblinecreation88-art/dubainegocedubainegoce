@@ -329,8 +329,9 @@ export default function Home() {
       </section>
 
       {/* AVIS CLIENTS */}
-      <section className="py-16 sm:py-24">
+      <section className="bg-black text-white py-16 sm:py-24">
         <div className="container mx-auto px-4 sm:px-10">
+          <p className="text-center text-[11px] uppercase tracking-[0.3em] text-white/60 mb-4">Avis clients</p>
           <h2 className="font-headline font-normal text-center text-[36px] sm:text-[52px] leading-[1.1] mb-10 sm:mb-14">Votre avis compte</h2>
           <TrustpilotCarousel />
         </div>

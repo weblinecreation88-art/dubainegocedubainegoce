@@ -85,7 +85,7 @@ export function TrustpilotCarousel() {
             type="button"
             onClick={() => scroll(-1)}
             aria-label="Avis précédents"
-            className="hidden sm:flex absolute -left-3 lg:-left-10 top-1/2 -translate-y-1/2 z-10 h-9 w-9 items-center justify-center rounded-full border border-[#cfcfcf] bg-white text-[#333] hover:border-black"
+            className="hidden sm:flex absolute -left-3 lg:-left-10 top-1/2 -translate-y-1/2 z-10 h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-black text-white hover:border-white"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -101,14 +101,14 @@ export function TrustpilotCarousel() {
             type="button"
             onClick={() => scroll(1)}
             aria-label="Avis suivants"
-            className="hidden sm:flex absolute -right-3 lg:-right-10 top-1/2 -translate-y-1/2 z-10 h-9 w-9 items-center justify-center rounded-full border border-[#333] bg-white text-[#333] hover:bg-black hover:text-white"
+            className="hidden sm:flex absolute -right-3 lg:-right-10 top-1/2 -translate-y-1/2 z-10 h-9 w-9 items-center justify-center rounded-full border border-white bg-black text-white hover:bg-white hover:text-black"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
         </div>
       )}
 
-      <div className="mt-6 text-center text-[15px] text-[#191919]">
+      <div className="mt-8 text-center text-[15px] text-white/85">
         Une note de <strong>{score.toLocaleString('fr-FR', { minimumFractionDigits: 1 })}</strong> sur 5 sur la base de{' '}
         <a href={TRUSTPILOT_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
           {count} avis
@@ -118,7 +118,7 @@ export function TrustpilotCarousel() {
           href={TRUSTPILOT_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-1 flex items-center justify-center gap-1 font-semibold text-[17px] text-[#191919]"
+          className="mt-1 flex items-center justify-center gap-1 font-semibold text-[17px] text-white"
           aria-label="Voir nos avis sur Trustpilot"
         >
           <svg viewBox="0 0 24 24" width="22" height="22" fill={TP_GREEN} aria-hidden="true">
