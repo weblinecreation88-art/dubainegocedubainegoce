@@ -9,6 +9,8 @@ import { ProductCard } from '@/components/product/product-card';
 import { ProductActions } from '@/components/product/product-actions';
 import Link from 'next/link';
 import { ProductGallery } from '@/components/product/product-gallery';
+import { getKeyVisual } from '@/data/key-visuals';
+import Image from 'next/image';
 import { JsonLd } from '@/components/seo/json-ld';
 import { StickyMobileAddToCart } from '@/components/product/sticky-mobile-add-to-cart';
 
@@ -113,6 +115,9 @@ export default function ProductPage({ params }: Props) {
   }
 
   const relatedProducts = getSmartRelatedProducts(product, 4);
+  // Visuel « notes olfactives » (Google Flow) : en tête de galerie et dans la section Notes.
+  const keyVisual = getKeyVisual(product.slug);
+  const galleryImages = keyVisual ? [keyVisual.portrait, ...product.images] : product.images;
 
   const extractedNotes =
     !product.topNotes && !product.heartNotes && !product.baseNotes
@@ -256,7 +261,7 @@ export default function ProductPage({ params }: Props) {
           <div className="min-w-0">
             <ProductGallery
               alt={`Parfum ${product.brand.name} ${product.name} - ${product.volumeMl} ml`}
-              images={product.images}
+              images={galleryImages}
               productName={product.name}
             />
           </div>
@@ -343,7 +348,7 @@ export default function ProductPage({ params }: Props) {
 
         {/* SECTIONS REPLIABLES */}
         <div className="mt-14 sm:mt-20 max-w-4xl mx-auto">
-          <Accordion type="multiple" defaultValue={['description']} className="border-t border-[#e5e5e5]">
+          <Accordion type="multiple" defaultValue={keyVisual ? ['description', 'notes'] : ['description']} className="border-t border-[#e5e5e5]">
             <AccordionItem value="description" className="border-[#e5e5e5]">
               <AccordionTrigger className="py-5 font-headline text-[24px] sm:text-[28px] font-normal hover:no-underline">Description</AccordionTrigger>
               <AccordionContent>
@@ -358,6 +363,17 @@ export default function ProductPage({ params }: Props) {
               <AccordionItem value="notes" className="border-[#e5e5e5]">
                 <AccordionTrigger className="py-5 font-headline text-[24px] sm:text-[28px] font-normal hover:no-underline">Notes olfactives</AccordionTrigger>
                 <AccordionContent>
+                  {keyVisual && (
+                    <div className="relative w-full aspect-[16/9] mb-6 bg-[#efefef] overflow-hidden">
+                      <Image
+                        src={keyVisual.wide}
+                        alt={`${product.name} entouré de ses notes olfactives`}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 896px"
+                        className="object-cover"
+                      />
+                    </div>
+                  )}
                   <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
                     {[
                       ['Notes de tête', topNotes],
