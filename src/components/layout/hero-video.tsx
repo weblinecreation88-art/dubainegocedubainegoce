@@ -62,9 +62,9 @@ export function HeroVideo({ poster, videoDesktop, videoMobile }: HeroVideoProps)
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${playing ? 'opacity-100' : 'opacity-0'}`}
         />
       )}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/20" aria-hidden="true" />
+      <div className="absolute inset-0 bg-black/45" aria-hidden="true" />
 
-      <div className="relative z-10 h-full container mx-auto px-5 sm:px-8 flex flex-col items-center justify-end text-center pb-14 sm:pb-20">
+      <div className="relative z-10 h-full container mx-auto px-5 sm:px-8 flex flex-col items-center justify-center text-center py-10">
         <p className="text-[11px] uppercase tracking-[0.3em] text-white/75 mb-4">Parfums de Dubaï authentiques</p>
         <h1 className="font-headline font-normal text-[44px] sm:text-7xl lg:text-[88px] leading-[0.98] mb-5">
           Le luxe
