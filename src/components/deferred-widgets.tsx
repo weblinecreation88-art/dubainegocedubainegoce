@@ -9,6 +9,14 @@ const CartAbandonmentPopup = dynamic(() => import('@/components/cart-abandonment
 
 export function DeferredWidgets() {
   const [shouldRender, setShouldRender] = useState(false);
+  const [checkoutFocus, setCheckoutFocus] = useState(false);
+
+  useEffect(() => {
+    const sync = () => setCheckoutFocus(document.body.dataset.checkoutFocus === '1');
+    sync();
+    window.addEventListener('dn:checkout-focus', sync);
+    return () => window.removeEventListener('dn:checkout-focus', sync);
+  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -35,7 +43,7 @@ export function DeferredWidgets() {
     return cleanup;
   }, []);
 
-  if (!shouldRender) return null;
+  if (!shouldRender || checkoutFocus) return null;
 
   return (
     <>

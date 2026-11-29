@@ -29,3 +29,9 @@ body:has(.storefront-cookie) .storefront-advisor-panel { bottom: calc(var(--cook
 @keyframes dn-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .dn-marquee { animation: dn-marquee 40s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .dn-marquee { animation: none; } }
+
+/* Tunnel de paiement concentré : seuls le formulaire et le récapitulatif restent visibles. */
+body[data-checkout-focus="1"] #ndkcp-15,
+body[data-checkout-focus="1"] #header,
+body[data-checkout-focus="1"] .storefront-reassurance,
+body[data-checkout-focus="1"] #footer { display: none !important; }

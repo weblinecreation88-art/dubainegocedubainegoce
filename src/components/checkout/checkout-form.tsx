@@ -23,7 +23,6 @@ import {
 import { Lock, Loader2, Store, Truck, MapPin, AlertCircle, CheckCircle2 } from 'lucide-react';
 import type { MondialRelayPickupPoint } from '@/lib/mondial-relay';
 import { PickupPointSelector } from './pickup-point-selector';
-import { PaymentBadges } from '@/components/ui/payment-badges';
 
 const checkoutSchema = z.object({
   email: z.string().email('Email invalide').min(1, 'Email requis'),
@@ -433,9 +432,6 @@ export function CheckoutForm({
               )}
             </button>
 
-            <div className="text-center text-xs text-[#666666] pt-1">
-              <PaymentBadges title="Paiement 100% sécurisé via Stripe :" badgeClassName="h-6" />
-            </div>
           </div>
         </form>
       </Form>

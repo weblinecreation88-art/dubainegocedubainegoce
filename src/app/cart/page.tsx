@@ -63,6 +63,19 @@ export default function CartPage() {
   const [formCountry, setFormCountry] = useState('FR');
   const [formShippingMethod, setFormShippingMethod] = useState<'colissimo' | 'mondial-relay'>('mondial-relay');
   const [mainStep, setMainStep] = useState<'review-cart' | 'checkout-form'>('review-cart');
+
+  // Étape paiement : on masque bandeau, menu, réassurance, pied de page et widgets
+  // (comme un tunnel Shopify) pour que le client ne voie que le formulaire.
+  useEffect(() => {
+    const focus = mainStep === 'checkout-form';
+    document.body.dataset.checkoutFocus = focus ? '1' : '0';
+    window.dispatchEvent(new Event('dn:checkout-focus'));
+    if (focus) window.scrollTo({ top: 0 });
+    return () => {
+      document.body.dataset.checkoutFocus = '0';
+      window.dispatchEvent(new Event('dn:checkout-focus'));
+    };
+  }, [mainStep]);
   const [savedUserAddress, setSavedUserAddress] = useState<Partial<CheckoutFormData> | null>(null);
   const lastTrackedCartSignature = useRef<string | null>(null);
 
@@ -469,6 +482,17 @@ export default function CartPage() {
             <span className="font-medium text-[#4f7a4a] whitespace-nowrap">−{formatEuro(promoDiscount)}</span>
           </div>
         )}
+        {!isCartStep ? (
+          <div className="flex justify-between">
+            <span className="text-[#444444]">
+              Livraison{' '}
+              <span className="text-[11px] text-[#666666]">
+                ({formShippingMethod === 'colissimo' ? 'Colissimo' : 'Mondial Relay'})
+              </span>
+            </span>
+            <span className="font-medium text-[#0a0a0a]">{shippingCost === 0 ? 'Offerte' : formatEuro(shippingCost)}</span>
+          </div>
+        ) : (
         <div className="pt-2 pb-2">
           <p className="text-[10px] uppercase tracking-[0.16em] text-[#666666] mb-2 font-medium">Mode de livraison</p>
           <div className="space-y-2">
@@ -543,6 +567,7 @@ export default function CartPage() {
             </div>
           )}
         </div>
+        )}
         <div className="flex justify-between items-baseline pt-4 border-t border-[#0a0a0a]/20">
           <span className="text-[#0a0a0a]">
             Total <span className="text-[11px] text-[#666666]">TVA incluse</span>
@@ -614,16 +639,38 @@ export default function CartPage() {
         </>
       )}
 
-      <div className="mt-7 pt-6 border-t border-[#e5e5e5]">
-        <PaymentBadges showTitle={false} badgeClassName="h-6" />
-        <CheckoutReassurance />
-      </div>
+      {isCartStep && (
+        <div className="mt-7 pt-6 border-t border-[#e5e5e5]">
+          <PaymentBadges showTitle={false} badgeClassName="h-6" />
+          <CheckoutReassurance />
+        </div>
+      )}
     </div>
   );
 
   return (
     <div className="bg-white">
-      {/* EN-TÊTE ÉDITORIAL + ÉTAPES */}
+      {!isCartStep && (
+        <header className="border-b border-[#e5e5e5]">
+          <div className="container mx-auto px-5 sm:px-6 max-w-6xl h-20 flex items-center justify-between">
+            <Link href="/" className="font-headline text-[26px] leading-none text-[#0a0a0a]" aria-label="Accueil Dubaï Négoce">
+              Dubaï Négoce
+            </Link>
+            <button
+              type="button"
+              onClick={() => setMainStep('review-cart')}
+              disabled={isCheckingOut}
+              className="text-xs text-[#666666] hover:text-[#0a0a0a] flex items-center gap-1"
+            >
+              <ChevronLeft className="h-3.5 w-3.5" />
+              Panier
+            </button>
+          </div>
+        </header>
+      )}
+
+      {/* EN-TÊTE ÉDITORIAL + ÉTAPES (étape panier uniquement) */}
+      {isCartStep && (
       <div className="bg-[#efefef]">
         <div className="container mx-auto px-5 sm:px-6 max-w-6xl pt-10 pb-8 sm:pt-14 sm:pb-10">
           <p className="text-[11px] tracking-[0.22em] uppercase text-[#666666] mb-4">Dubaï Négoce</p>
@@ -654,6 +701,7 @@ export default function CartPage() {
           </ol>
         </div>
       </div>
+      )}
 
       <div className="container mx-auto px-5 sm:px-6 max-w-6xl py-10 sm:py-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -770,17 +818,7 @@ export default function CartPage() {
               </>
             ) : (
               <>
-                <div className="flex items-center justify-between mb-7">
-                  <h2 className="font-headline font-normal text-[32px] leading-none text-[#0a0a0a]">Détails de livraison</h2>
-                  <button
-                    type="button"
-                    onClick={() => setMainStep('review-cart')}
-                    className="text-xs text-[#666666] hover:text-[#0a0a0a] flex items-center gap-1"
-                  >
-                    <ChevronLeft className="h-3.5 w-3.5" />
-                    Retour au panier
-                  </button>
-                </div>
+                <h2 className="font-headline font-normal text-[32px] leading-none text-[#0a0a0a] mb-7">Détails de livraison</h2>
                 <CheckoutForm
                   onSubmit={handleCheckoutFormSubmit}
                   initialData={{
