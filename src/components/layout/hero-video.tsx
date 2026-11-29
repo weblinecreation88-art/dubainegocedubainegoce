@@ -39,7 +39,7 @@ export function HeroVideo({ poster, videoDesktop, videoMobile }: HeroVideoProps)
   }, [src]);
 
   return (
-    <section className="storefront-hero relative w-full h-[78svh] min-h-[520px] max-h-[860px] bg-black text-white overflow-hidden">
+    <section className="storefront-hero relative w-full h-[calc(100svh-97px)] lg:h-[calc(100svh-110px)] min-h-[520px] bg-black text-white overflow-hidden">
       <Image
         src={poster}
         alt="Flacon de parfum ambré tournant sur un socle noir"

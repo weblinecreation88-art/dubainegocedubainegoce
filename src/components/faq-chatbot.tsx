@@ -110,14 +110,7 @@ export function FaqChatbot() {
     }
   }, [messages, isOpen, isLoading]);
 
-  // Bulle d'accroche affichée une fois par session
-  useEffect(() => {
-    let seen = false;
-    try { seen = sessionStorage.getItem(TEASER_KEY) === '1'; } catch {}
-    if (seen) return;
-    const timer = setTimeout(() => setShowTeaser(true), 5000);
-    return () => clearTimeout(timer);
-  }, []);
+  // Pas de bulle d'accroche automatique : seule l'icône du chat reste visible.
 
   const dismissTeaser = () => {
     setShowTeaser(false);
