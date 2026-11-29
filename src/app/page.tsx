@@ -1,5 +1,3 @@
-import { existsSync } from 'fs';
-import path from 'path';
 import { getBrandPath } from '@/lib/catalog-urls';
 import type { Metadata } from 'next';
 import Image from 'next/image';
@@ -24,9 +22,6 @@ function SectionHeading({ eyebrow, title, intro }: { eyebrow: string; title: Rea
     </div>
   );
 }
-
-// La vidéo du hero n'est servie que si le fichier a été déposé dans public/videos/.
-const hasVideo = (file: string) => existsSync(path.join(process.cwd(), 'public', 'videos', file));
 
 const ctaOutline =
   'inline-flex items-center justify-center h-12 px-10 border border-black text-xs uppercase tracking-[0.2em] hover:bg-black hover:text-white transition-colors';
@@ -135,8 +130,8 @@ export default function Home() {
     <div className="storefront-home flex flex-col bg-white">
       <HeroVideo
         poster="/videos/hero-poster.jpg"
-        videoDesktop={hasVideo('hero.mp4') ? '/videos/hero.mp4' : undefined}
-        videoMobile={hasVideo('hero-mobile.mp4') ? '/videos/hero-mobile.mp4' : undefined}
+        videoDesktop="/videos/hero.mp4"
+        videoMobile="/videos/hero-mobile.mp4"
       />
 
       {/* DEUX ENTRÉES */}
