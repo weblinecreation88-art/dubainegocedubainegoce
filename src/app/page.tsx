@@ -130,9 +130,10 @@ export default function Home() {
   return (
     <div className="storefront-home flex flex-col bg-white">
       <HeroVideo
-        poster="/videos/hero-poster.jpg"
-        videoDesktop="/videos/hero.mp4"
-        videoMobile="/videos/hero-mobile.mp4"
+        clips={[
+          { src: '/videos/hero-asad.mp4', poster: '/videos/hero-asad.jpg', alt: 'Flacon Lattafa Asad noir et or sur un rocher' },
+          { src: '/videos/hero-khamrah.mp4', poster: '/videos/hero-khamrah.jpg', alt: 'Flacon Lattafa Khamrah dans le sable' },
+        ]}
       />
 
       {/* DEUX ENTRÉES */}
