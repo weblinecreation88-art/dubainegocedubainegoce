@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { getFragranceFamilies, getProducts, getBrands } from '@/lib/data';
 import { Product } from '@/lib/types';
 import { HeroVideo } from '@/components/layout/hero-video';
+import { TrustpilotCarousel } from '@/components/reviews/trustpilot-carousel';
 import { ProductTabs, AdvisorPrompts, NewsletterForm } from '@/components/layout/home-client-blocks';
 import { LazyVideo } from '@/components/layout/lazy-video';
 import { PromoCarousel, type PromoSlide } from '@/components/layout/promo-carousel';
@@ -328,21 +329,10 @@ export default function Home() {
       </section>
 
       {/* AVIS CLIENTS */}
-      <section className="border-y border-[#e5e5e5] py-16 sm:py-20 text-center">
-        <div className="container mx-auto px-5">
-          <p className="text-[11px] uppercase tracking-[0.25em] text-[#666666] mb-4">Avis clients</p>
-          <h2 className="font-headline font-normal text-[34px] sm:text-[44px] leading-[1.1] mb-4">Votre avis compte</h2>
-          <p className="text-sm text-[#555555] max-w-md mx-auto mb-8">
-            Découvrez les expériences de nos clients, publiées librement sur Trustpilot.
-          </p>
-          <a
-            href="https://fr.trustpilot.com/review/dubainegoce.fr"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={ctaOutline}
-          >
-            Lire les avis Trustpilot
-          </a>
+      <section className="py-16 sm:py-24">
+        <div className="container mx-auto px-4 sm:px-10">
+          <h2 className="font-headline font-normal text-center text-[36px] sm:text-[52px] leading-[1.1] mb-10 sm:mb-14">Votre avis compte</h2>
+          <TrustpilotCarousel />
         </div>
       </section>
 
