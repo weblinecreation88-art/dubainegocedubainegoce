@@ -162,20 +162,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CONSEIL PERSONNALISÉ */}
-      <section className="bg-black text-white py-16 sm:py-24">
-        <div className="container mx-auto px-5 sm:px-6 text-center">
-          <p className="text-[11px] uppercase tracking-[0.3em] text-white/60 mb-4">Conseil personnalisé</p>
-          <h2 className="font-headline font-normal text-[34px] sm:text-[48px] leading-[1.08] mb-4">Du mal à choisir ?</h2>
-          <p className="text-sm text-white/70 max-w-md mx-auto mb-9">
-            Notre conseiller vous guide vers le parfum qui vous ressemble, en quelques secondes.
-          </p>
-          <AdvisorPrompts />
-        </div>
-      </section>
-
       {/* EN VIDÉO */}
-      <section className="bg-black text-white border-t border-white/10 py-16 sm:py-24">
+      <section className="bg-black text-white py-16 sm:py-24">
         <div className="container mx-auto px-5 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
             <p className="text-[11px] uppercase tracking-[0.3em] text-white/60 mb-3">En vidéo</p>
@@ -295,6 +283,18 @@ export default function Home() {
               </Link>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* CONSEIL PERSONNALISÉ */}
+      <section className="bg-black text-white py-16 sm:py-24">
+        <div className="container mx-auto px-5 sm:px-6 text-center">
+          <p className="text-[11px] uppercase tracking-[0.3em] text-white/60 mb-4">Conseil personnalisé</p>
+          <h2 className="font-headline font-normal text-[34px] sm:text-[48px] leading-[1.08] mb-4">Du mal à choisir ?</h2>
+          <p className="text-sm text-white/70 max-w-md mx-auto mb-9">
+            Notre conseiller vous guide vers le parfum qui vous ressemble, en quelques secondes.
+          </p>
+          <AdvisorPrompts />
         </div>
       </section>
 
