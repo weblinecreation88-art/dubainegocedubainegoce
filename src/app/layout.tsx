@@ -20,6 +20,7 @@ import { DeferredWidgets } from '@/components/deferred-widgets';
 import Script from 'next/script';
 import { GA4_MEASUREMENT_ID } from '@/lib/analytics';
 import Link from 'next/link';
+import { LockKeyhole, Truck, ShieldCheck, MessagesSquare } from 'lucide-react';
 import { JsonLd } from '@/components/seo/json-ld';
 
 const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://dubainegoce.fr';
@@ -28,35 +29,42 @@ const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || 'AW-875971831';
 
 const reassurances = [
   {
-    title: 'Livraison Mondial Relay suivie',
-    description: 'Dès 4,10 € en Point Relais, offerte dès 2 parfums',
-    href: '/livraison-et-paiement',
-  },
-  {
+    icon: LockKeyhole,
     title: 'Paiement sécurisé',
-    description: 'Carte bancaire, Apple Pay et Google Pay via Stripe',
+    description: 'Carte bancaire, Apple Pay et Google Pay, transactions chiffrées.',
     href: '/livraison-et-paiement',
   },
   {
+    icon: Truck,
+    title: 'Livraison dès 4,10 €',
+    description: 'Mondial Relay suivi, offerte dès 2 parfums.',
+    href: '/livraison-et-paiement',
+  },
+  {
+    icon: ShieldCheck,
     title: 'Flacons neufs scellés',
-    description: 'Retour possible sous 14 jours',
+    description: 'Parfums authentiques, retour possible sous 14 jours.',
     href: '/shipping',
   },
   {
-    title: 'À votre écoute',
-    description: '07 58 99 97 26 · contact@dubainegoce.fr',
+    icon: MessagesSquare,
+    title: 'Service client',
+    description: 'Par téléphone au 07 58 99 97 26 ou par e-mail.',
     href: '/contact',
   },
 ];
 
 const ReassuranceSection = () => {
   return (
-    <section className="storefront-reassurance bg-white border-t border-[#e5e5e5]">
-      <div className="container mx-auto px-5 sm:px-6 py-10 sm:py-12 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8">
-        {reassurances.map((item) => (
-          <Link key={item.title} href={item.href} className="group block">
-            <h3 className="text-[13px] text-[#0a0a0a] group-hover:text-[#666666] transition-colors">{item.title}</h3>
-            <p className="text-[12px] text-[#666666] leading-relaxed mt-1">{item.description}</p>
+    <section className="storefront-reassurance bg-[#f5f5f5] border-t border-[#e5e5e5]">
+      <div className="container mx-auto px-6 py-14 sm:py-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-12">
+        {reassurances.map(({ icon: Icon, title, description, href }) => (
+          <Link key={title} href={href} className="group block">
+            <Icon className="h-12 w-12 sm:h-14 sm:w-14 text-[#0a0a0a] mb-5" strokeWidth={1} aria-hidden="true" />
+            <h3 className="text-[15px] sm:text-base uppercase tracking-[0.12em] text-[#0a0a0a] group-hover:text-[#666666] transition-colors">
+              {title}
+            </h3>
+            <p className="text-[15px] sm:text-base text-[#666666] leading-relaxed mt-2">{description}</p>
           </Link>
         ))}
       </div>
