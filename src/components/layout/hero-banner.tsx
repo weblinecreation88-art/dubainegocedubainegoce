@@ -38,41 +38,41 @@ export function HeroBanner({ images }: HeroBannerProps) {
   }, [images.length, isPaused, preloadRest]);
 
   return (
-    <section className="storefront-hero w-full bg-[#f3ede3]">
+    <section className="storefront-hero w-full bg-[#efefef]">
       <div className="grid grid-cols-1 lg:grid-cols-2">
         {/* Texte éditorial */}
         <div className="order-1 flex flex-col justify-center px-5 sm:px-10 lg:px-16 xl:px-24 py-9 sm:py-14 lg:py-20">
-          <p className="text-[11px] tracking-[0.22em] uppercase text-[#6f6559] mb-4 sm:mb-6">
+          <p className="text-[11px] tracking-[0.22em] uppercase text-[#666666] mb-4 sm:mb-6">
             Parfumerie orientale de Dubaï
           </p>
 
-          <h1 className="font-headline font-normal text-[40px] leading-[1.05] sm:text-6xl lg:text-[64px] xl:text-7xl text-[#1d1a16] mb-5 sm:mb-7">
+          <h1 className="font-headline font-normal text-[40px] leading-[1.05] sm:text-6xl lg:text-[64px] xl:text-7xl text-[#0a0a0a] mb-5 sm:mb-7">
             Les maisons de Dubaï,
             <br />
             <em className="italic">à prix juste.</em>
           </h1>
 
-          <p className="text-[#4a443c] text-sm sm:text-base leading-relaxed max-w-md mb-7 sm:mb-9">
+          <p className="text-[#444444] text-sm sm:text-base leading-relaxed max-w-md mb-7 sm:mb-9">
             Lattafa, Maison Alhambra, French Avenue, Fragrance World : des eaux de parfum authentiques,
-            en flacons neufs scellés, au prix unique de <strong className="font-medium text-[#1d1a16]">35 €</strong>.
+            en flacons neufs scellés, au prix unique de <strong className="font-medium text-[#0a0a0a]">35 €</strong>.
           </p>
 
           <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
             <Link
               href="/shop/all"
-              className="inline-flex items-center justify-center bg-[#b8955f] hover:bg-[#a8834f] text-[#1d1a16] px-8 h-12 text-xs font-medium uppercase tracking-[0.14em] transition-colors"
+              className="inline-flex items-center justify-center bg-[#0a0a0a] hover:bg-[#333333] text-white px-8 h-12 text-xs font-medium uppercase tracking-[0.14em] transition-colors"
             >
               Découvrir la collection
             </Link>
             <Link
               href="/trouver-mon-parfum"
-              className="text-xs uppercase tracking-[0.14em] text-[#1d1a16] border-b border-[#1d1a16]/40 hover:border-[#1d1a16] pb-1 transition-colors"
+              className="text-xs uppercase tracking-[0.14em] text-[#0a0a0a] border-b border-[#0a0a0a]/40 hover:border-[#0a0a0a] pb-1 transition-colors"
             >
               Trouver mon parfum
             </Link>
           </div>
 
-          <p className="hidden sm:block mt-10 lg:mt-14 text-[11px] tracking-[0.18em] uppercase text-[#6f6559]">
+          <p className="hidden sm:block mt-10 lg:mt-14 text-[11px] tracking-[0.18em] uppercase text-[#666666]">
             Livraison Mondial Relay dès 4,10 € · Offerte dès 2 parfums · Paiement sécurisé
           </p>
         </div>

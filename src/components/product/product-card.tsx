@@ -35,7 +35,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
     return (
         <div className="storefront-product product-container group flex flex-col h-full min-w-0">
             <Link href={`/parfum/${product.slug}`} className="flex flex-col flex-grow">
-                <div className="storefront-product-photo relative aspect-[4/5] w-full overflow-hidden bg-[#f3ede3]">
+                <div className="storefront-product-photo relative aspect-[4/5] w-full overflow-hidden bg-[#efefef]">
                     <ProductImage
                         alt={`Parfum ${product.brand.name} ${product.name} - ${product.volumeMl}ml`}
                         images={product.images}
@@ -45,7 +45,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
                     />
 
                     {product.isNew && (
-                        <span className="absolute top-3 left-3 z-10 text-[9px] uppercase tracking-[0.18em] text-[#1d1a16] bg-white/85 px-2 py-1">
+                        <span className="absolute top-3 left-3 z-10 text-[9px] uppercase tracking-[0.18em] text-[#0a0a0a] bg-white/85 px-2 py-1">
                             Nouveau
                         </span>
                     )}
@@ -53,21 +53,21 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
                     <button
                         type="button"
                         onClick={handleWishlistClick}
-                        className="absolute top-2.5 right-2.5 z-20 p-2 text-[#1d1a16]/60 hover:text-[#1d1a16] transition-colors"
+                        className="absolute top-2.5 right-2.5 z-20 p-2 text-[#0a0a0a]/60 hover:text-[#0a0a0a] transition-colors"
                         aria-label={isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}
                     >
-                        <Heart className={cn('h-4 w-4', isFavorite && 'fill-[#a8834f] text-[#a8834f]')} />
+                        <Heart className={cn('h-4 w-4', isFavorite && 'fill-[#111111] text-[#111111]')} />
                     </button>
                 </div>
 
                 <div className="storefront-product-info flex flex-col flex-grow pt-4">
-                    <p className="text-[10px] uppercase tracking-[0.16em] text-[#6f6559] mb-1.5 truncate">
+                    <p className="text-[10px] uppercase tracking-[0.16em] text-[#666666] mb-1.5 truncate">
                         {product.brand.name} · {product.volumeMl || 100} ml
                     </p>
-                    <h3 className="font-headline font-normal text-[19px] sm:text-[22px] leading-[1.15] text-[#1d1a16] line-clamp-2">
+                    <h3 className="font-headline font-normal uppercase tracking-[0.04em] text-[17px] sm:text-[20px] leading-[1.15] text-[#0a0a0a] line-clamp-2">
                         {product.name}
                     </h3>
-                    <p className="mt-2.5 text-sm font-medium text-[#1d1a16] tabular-nums">
+                    <p className="mt-2.5 text-sm font-medium text-[#0a0a0a] tabular-nums">
                         {product.price.toFixed(2).replace('.', ',')} €
                     </p>
                     {stockNote && <p className={cn('mt-1 text-[11px]', stockNote.className)}>{stockNote.label}</p>}
@@ -79,12 +79,12 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
                     <AddToCartButton
                         product={product}
                         variant="ghost"
-                        className="h-auto w-full justify-start rounded-none border-b border-[#1d1a16]/25 px-0 pb-2 pt-0 text-xs font-medium text-[#1d1a16] hover:bg-transparent hover:border-[#1d1a16] hover:text-[#1d1a16]"
+                        className="h-10 w-full rounded-none border border-[#0a0a0a] bg-white px-2 text-[10px] sm:text-[11px] font-normal uppercase tracking-[0.18em] text-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-white"
                     >
                         Ajouter au panier
                     </AddToCartButton>
                 ) : (
-                    <p className="border-b border-[#1d1a16]/10 pb-2 text-xs text-[#6f6559]">Indisponible</p>
+                    <p className="h-10 flex items-center justify-center border border-[#e5e5e5] text-[10px] uppercase tracking-[0.18em] text-[#666666]">Indisponible</p>
                 )}
             </div>
         </div>

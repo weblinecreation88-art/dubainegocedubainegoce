@@ -3,11 +3,10 @@ import { getProductBySlug, getProducts, computeShippingCost } from '@/lib/data';
 import { getSmartRelatedProducts } from '@/lib/product-recommendations';
 import { permanentRedirect } from 'next/navigation';
 import { Metadata, ResolvingMetadata } from 'next';
-import { Truck, ShieldCheck, RotateCcw, Check, Package } from 'lucide-react';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { Truck, ShieldCheck, RotateCcw, Lock } from 'lucide-react';
 import { ProductCard } from '@/components/product/product-card';
 import { ProductActions } from '@/components/product/product-actions';
-import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 import { ProductGallery } from '@/components/product/product-gallery';
 import { JsonLd } from '@/components/seo/json-ld';
@@ -122,7 +121,6 @@ export default function ProductPage({ params }: Props) {
   const topNotes = product.topNotes?.length ? product.topNotes : extractedNotes?.top ?? [];
   const heartNotes = product.heartNotes?.length ? product.heartNotes : extractedNotes?.heart ?? [];
   const baseNotes = product.baseNotes?.length ? product.baseNotes : extractedNotes?.base ?? [];
-  const hasOlfactoryPyramid = topNotes.length > 0 || heartNotes.length > 0 || baseNotes.length > 0;
 
   const stockLevel = product.stock > 0 ? 'InStock' : 'OutOfStock';
   const plainDescription = (product.metaDescription || product.shortDescription || product.name)
@@ -229,291 +227,207 @@ export default function ProductPage({ params }: Props) {
       <JsonLd data={breadcrumbJsonLd} />
 
       <div className="container mx-auto max-w-7xl px-4 py-6">
-        {/* Fil d'Ariane encadré style PrestaShop */}
-        <nav
-          aria-label="Fil d'Ariane"
-          className="flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-[#6f6559] mb-6 flex-wrap"
-        >
-          <Link href="/" className="hover:text-[#a8834f] font-medium transition-colors">
-            Accueil
-          </Link>
-          <span className="text-gray-400">&gt;</span>
-          <Link href="/shop/all" className="hover:text-[#a8834f] font-medium transition-colors">
-            Tous les parfums
-          </Link>
-          <span className="text-gray-400">&gt;</span>
-          <Link
-            href={getBrandPath(product.brand.name)}
-            className="hover:text-[#a8834f] font-medium transition-colors"
-          >
-            {product.brand.name}
-          </Link>
-          <span className="text-gray-400">&gt;</span>
-          <span className="text-[#1d1a16] truncate max-w-[260px]">{product.name}</span>
-        </nav>
+        {/* EN-TÊTE : nom en grandes capitales, fil d'Ariane à droite */}
+        <div className="flex flex-col-reverse md:flex-row md:items-end md:justify-between gap-3 border-b border-[#e5e5e5] pb-5 mb-8">
+          <div>
+            <Link
+              href={getBrandPath(product.brand.name)}
+              className="text-[11px] uppercase tracking-[0.22em] text-[#666666] hover:text-black"
+            >
+              {product.brand.name}
+            </Link>
+            <h1 className="font-headline font-normal uppercase tracking-[0.03em] text-[34px] sm:text-[48px] lg:text-[56px] leading-[1.02] mt-1">
+              {product.name}
+            </h1>
+          </div>
+          <nav aria-label="Fil d'Ariane" className="text-[11px] sm:text-xs tracking-[0.08em] text-[#666666] md:pb-2 shrink-0">
+            <Link href="/" className="hover:text-black">Accueil</Link>
+            <span className="mx-1.5">/</span>
+            <Link href={`/shop/all?families=${encodeURIComponent(product.family)}`} className="hover:text-black">
+              {product.family}
+            </Link>
+            <span className="mx-1.5">/</span>
+            <span className="uppercase text-black">{product.name}</span>
+          </nav>
+        </div>
 
-        {/* BLOC PRINCIPAL PRESTASHOP 3 COLONNES (se réorganise naturellement sur mobile) */}
-        <div className="bg-white">
-          <div className="storefront-detail-grid grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-start">
-            {/* COLONNE 1 (Gauche - 5/12) : Galerie Produit */}
-            <div className="order-1 lg:col-span-5">
-              <ProductGallery
-                alt={`Parfum ${product.brand.name} ${product.name} - ${product.volumeMl} ml`}
-                images={product.images}
-                productName={product.name}
-              />
-            </div>
+        {/* IMAGE + PANNEAU D'ACHAT */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-14 items-start">
+          <div className="min-w-0">
+            <ProductGallery
+              alt={`Parfum ${product.brand.name} ${product.name} - ${product.volumeMl} ml`}
+              images={product.images}
+              productName={product.name}
+            />
+          </div>
 
-            {/* Résumé mobile avant la boîte d'achat : prix et bouton suivent directement l'image. */}
-            <div className="order-2 lg:hidden">
-              <Link href={getBrandPath(product.brand.name)} className="text-[11px] uppercase tracking-[0.18em] text-[#6f6559]">
-                {product.brand.name}
-              </Link>
-              <h1 className="text-[34px] font-headline font-normal text-[#1d1a16] leading-[1.08] mt-1">{product.name}</h1>
-              <p className="text-xs text-gray-600">Eau de Parfum • {product.volumeMl || 100} ml</p>
-            </div>
-
-            {/* COLONNE 2 (Centre - 4/12) : Informations Produit, Contenance, Notes & Disponibilité */}
-            <div className="order-4 lg:order-2 lg:col-span-4 space-y-4">
-              <div className="hidden lg:block">
-                <Link
-                  href={getBrandPath(product.brand.name)}
-                  className="text-[11px] uppercase tracking-[0.18em] text-[#6f6559] hover:text-[#a8834f]"
-                >
-                  {product.brand.name}
-                </Link>
-                <h1 className="text-[40px] xl:text-[46px] font-headline font-normal text-[#1d1a16] mt-2 leading-[1.05]">
-                  {product.name}
-                </h1>
-                <p className="text-xs text-gray-600 mt-1 font-medium">
-                  Eau de Parfum • Flacon vaporisateur {product.volumeMl || 100} ml
-                </p>
-              </div>
-
-              {/* Réf & État style PrestaShop */}
-              <div className="text-xs text-[#5d564c] space-y-1.5 border-y border-[#e6ded1] py-4">
-                <div className="flex justify-between">
-                  <span className="font-semibold">Contenance :</span>
-                  <span className="font-bold text-[#1d1a16]">{product.volumeMl || 100} ml</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="font-semibold">Genre :</span>
-                  <span className="font-bold text-[#1d1a16] capitalize">{product.gender}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="font-semibold">Famille olfactive :</span>
-                  <span className="font-bold text-[#1d1a16]">{product.family}</span>
-                </div>
-              </div>
-
-              {/* Extrait court */}
-              {product.shortDescription && (
-                <p className="text-sm text-gray-700 leading-relaxed">{product.shortDescription}</p>
-              )}
-
-              {/* Pyramide Olfactive claire */}
-              {hasOlfactoryPyramid && (
-                <div className="border-t border-[#e6ded1] pt-4 space-y-2.5">
-                  <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#1d1a16]">
-                    Pyramide Olfactive
-                  </h2>
-                  <div className="space-y-1.5 text-xs sm:text-sm text-gray-700">
-                    {topNotes.length > 0 && (
-                      <div className="p-2 rounded bg-[#faf7f2] border border-[#e6ded1]/70">
-                        <strong className="text-[#1d1a16]">Notes de tête :</strong> {topNotes.join(', ')}
-                      </div>
-                    )}
-                    {heartNotes.length > 0 && (
-                      <div className="p-2 rounded bg-[#faf7f2] border border-[#e6ded1]/70">
-                        <strong className="text-[#1d1a16]">Notes de cœur :</strong> {heartNotes.join(', ')}
-                      </div>
-                    )}
-                    {baseNotes.length > 0 && (
-                      <div className="p-2 rounded bg-[#faf7f2] border border-[#e6ded1]/70">
-                        <strong className="text-[#1d1a16]">Notes de fond :</strong> {baseNotes.join(', ')}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
-
-              {/* Tags */}
-              <div className="border-t border-[#e6ded1] pt-3">
-                <div className="flex flex-wrap gap-1.5">
-                  <Link href={`/shop/all?families=${encodeURIComponent(product.family)}`}>
-                    <Badge variant="secondary" className="bg-[#f3ede3] text-[#1d1a16] border border-[#e6ded1] text-xs">
-                      {product.family}
-                    </Badge>
-                  </Link>
-                  <Link href={`/shop/all?genders=${encodeURIComponent(product.gender)}`}>
-                    <Badge variant="secondary" className="bg-[#f3ede3] text-[#1d1a16] border border-[#e6ded1] capitalize text-xs">
-                      {product.gender}
-                    </Badge>
-                  </Link>
-                  {product.tags.slice(0, 4).map((tag) => (
-                    <Badge key={tag} variant="outline" className="text-xs border-[#e6ded1] text-gray-600">
-                      {tag}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* COLONNE 3 (Droite - 3/12) : Boîte d'achat PrestaShop & Frais de port réels */}
-            <div className="order-3 lg:order-3 lg:col-span-3 space-y-4">
-              <div className="storefront-buybox bg-[#faf7f2] p-5 sm:p-6 space-y-4">
-                {/* Prix TTC & Disponibilité */}
-                <div className="border-b border-[#e6ded1] pb-3">
-                  <div className="flex flex-wrap items-baseline justify-between gap-3">
-                    <div>
-                      <span className="whitespace-nowrap text-2xl xl:text-[28px] font-medium text-[#1d1a16]">
-                        {product.price.toFixed(2)} €
-                      </span>
-                      <span className="text-xs text-gray-600 ml-1.5 font-semibold">TTC</span>
-                    </div>
-                    {product.stock > 0 ? (
-                      <span className="flex items-center gap-1 text-xs text-[#4f7a4a]">
-                        <Check className="h-3 w-3 stroke-[3]" /> En stock
-                      </span>
-                    ) : (
-                      <span className="bg-red-700 text-white text-xs font-bold px-2 py-0.5 rounded-[2px]">
-                        Rupture
-                      </span>
-                    )}
-                  </div>
-                  {product.stock > 0 && product.stock <= 3 && (
-                    <p className="text-xs text-amber-800 font-semibold mt-1.5">
-                      Plus que {product.stock} exemplaire{product.stock > 1 ? 's' : ''} disponible{product.stock > 1 ? 's' : ''}
-                    </p>
+          <div className="min-w-0 md:sticky md:top-6">
+            <div className="bg-[#f2f2f2] border border-[#e5e5e5] p-6 sm:p-8 space-y-6">
+              <div className="border-b border-[#dcdcdc] pb-5">
+                <div className="flex flex-wrap items-baseline gap-3">
+                  <span className="font-headline text-[32px] sm:text-[36px] leading-none">
+                    {product.price.toFixed(2).replace('.', ',')} €
+                  </span>
+                  {product.price === 35 && (
+                    <span className="bg-black text-white text-[11px] tracking-[0.12em] px-3 py-1">Prix unique 35 €</span>
                   )}
                 </div>
-
-                {/* Sélecteur de quantité + Bouton d'ajout + Favoris + Badges paiement */}
-                <ProductActions product={product} />
-
-                {product.stock <= 0 && (
-                  <div className="border-t border-[#e6ded1] pt-4">
-                    <p className="text-xs text-gray-700 mb-3">
-                      Ce parfum est momentanément indisponible. Découvrez des alternatives disponibles de la même famille olfactive.
-                    </p>
-                    <Link
-                      href={`/shop/all?families=${encodeURIComponent(product.family)}`}
-                      className="inline-flex w-full items-center justify-center rounded-[2px] border border-[#1d1a16] bg-white px-3 py-2 text-xs font-bold uppercase tracking-wider text-[#1d1a16] transition-colors hover:bg-[#1d1a16] hover:text-white"
-                    >
-                      Voir les alternatives disponibles
-                    </Link>
-                  </div>
-                )}
+                <p className="mt-2 text-xs tracking-[0.06em] text-[#666666]">Taxes incluses.</p>
               </div>
 
-              {/* Encadré de livraison et garanties strictement conforme au panier */}
-              <div className="border-t border-[#e6ded1] pt-4 space-y-3 text-xs text-[#5d564c]">
-                <div className="font-bold text-[#1d1a16] uppercase tracking-wider border-b border-[#e6ded1] pb-2 flex items-center gap-2">
-                  <Truck className="h-4 w-4 text-[#a8834f]" />
-                  <span>Livraison &amp; Retours</span>
-                </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center h-10 px-6 bg-black text-white text-sm tracking-[0.06em]">
+                  {product.volumeMl || 100} ml
+                </span>
+                <span className="text-xs text-[#666666]">Eau de parfum · {product.gender}</span>
+              </div>
 
-                <ul className="space-y-2">
-                  <li className="flex items-start gap-2">
-                    <Package className="h-4 w-4 text-[#a8834f] shrink-0 mt-0.5" />
-                    <div>
-                      <strong className="text-[#1d1a16]">Mondial Relay &amp; Colissimo suivi :</strong>
-                      <div className="text-[11px] text-gray-600 mt-0.5">
-                        Mondial Relay dès 4,10 € (Colissimo 7,10 €) •{' '}
-                        <strong className="text-[#46a74e]">Offert dès 2 parfums</strong>
-                      </div>
-                    </div>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <ShieldCheck className="h-4 w-4 text-[#a8834f] shrink-0 mt-0.5" />
-                    <div>
-                      <strong className="text-[#1d1a16]">Parfum 100 % authentique :</strong>
-                      <div className="text-[11px] text-gray-600">
-                        Flacon neuf scellé sous blister d&apos;origine {product.brand.name}.
-                      </div>
-                    </div>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <RotateCcw className="h-4 w-4 text-[#a8834f] shrink-0 mt-0.5" />
-                    <div>
-                      <strong className="text-[#1d1a16]">Retour sous 14 jours :</strong>
-                      <div className="text-[11px] text-gray-600">
-                        Sur produit neuf non ouvert sous son film plastique d&apos;origine.
-                      </div>
-                    </div>
-                  </li>
-                </ul>
+              {product.stock > 0 ? (
+                <>
+                  {product.stock <= 3 && (
+                    <p className="text-xs text-[#8a5a1c]">Plus que {product.stock} en stock</p>
+                  )}
+                  <ProductActions product={product} />
+                </>
+              ) : (
+                <div className="space-y-3">
+                  <p className="text-sm text-red-700">Rupture de stock</p>
+                  <Link
+                    href={`/shop/all?families=${encodeURIComponent(product.family)}`}
+                    className="flex items-center justify-center h-14 bg-black text-white text-xs uppercase tracking-[0.25em] hover:bg-[#333333] transition-colors"
+                  >
+                    Voir des alternatives
+                  </Link>
+                </div>
+              )}
+
+              <Accordion type="single" collapsible className="border-t border-[#dcdcdc]">
+                {[
+                  { id: 'livraison', icon: Truck, title: 'Livraison offerte dès 2 parfums', body: 'Mondial Relay dès 4,10 €, Colissimo à domicile 7,10 €. Livraison offerte dès 2 parfums achetés.' },
+                  { id: 'authentique', icon: ShieldCheck, title: 'Parfum authentique, flacon scellé', body: `Flacon neuf sous blister d'origine ${product.brand.name}, expédié depuis la France.` },
+                  { id: 'retours', icon: RotateCcw, title: 'Retours sous 14 jours', body: 'Sur produit neuf non ouvert, dans son film plastique d’origine.' },
+                  { id: 'paiement', icon: Lock, title: 'Paiement 100 % sécurisé', body: 'Carte bancaire, Apple Pay et Google Pay. Transactions chiffrées.' },
+                ].map((item) => (
+                  <AccordionItem key={item.id} value={item.id} className="border-[#dcdcdc]">
+                    <AccordionTrigger className="py-3 text-sm font-normal hover:no-underline">
+                      <span className="flex items-center gap-3">
+                        <item.icon className="h-4 w-4 shrink-0" strokeWidth={1.4} />
+                        {item.title}
+                      </span>
+                    </AccordionTrigger>
+                    <AccordionContent className="pl-7 text-[13px] text-[#555555]">{item.body}</AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </div>
+
+            {product.shortDescription && (
+              <p className="mt-6 text-[15px] text-[#444444] leading-relaxed">{product.shortDescription}</p>
+            )}
+
+            {/* Une question ? */}
+            <div className="mt-6 border border-[#e5e5e5] p-5 text-center">
+              <p className="font-headline text-[22px] leading-tight mb-1">Une question sur ce parfum ?</p>
+              <p className="text-xs text-[#666666] mb-4">Notre service client vous répond rapidement.</p>
+              <div className="flex flex-col sm:flex-row gap-2 justify-center">
+                <a href="tel:+33758999726" className="h-11 px-5 inline-flex items-center justify-center border border-black text-[11px] uppercase tracking-[0.16em] hover:bg-black hover:text-white transition-colors">
+                  07 58 99 97 26
+                </a>
+                <Link href="/trouver-mon-parfum" className="h-11 px-5 inline-flex items-center justify-center border border-black text-[11px] uppercase tracking-[0.16em] hover:bg-black hover:text-white transition-colors">
+                  Trouver mon parfum
+                </Link>
               </div>
             </div>
           </div>
         </div>
 
-        {/* ONGLETS FICHE TECHNIQUE & DESCRIPTION DÉTAILLÉE */}
-        <div className="mt-12 sm:mt-16 bg-white">
-          <Tabs defaultValue="description" className="w-full">
-            <TabsList className="w-full justify-start gap-6 rounded-none bg-transparent p-0 h-auto border-b border-[#e6ded1] flex-wrap">
-              <TabsTrigger
-                value="description"
-                className="rounded-none px-0 py-3 text-sm font-normal text-[#6f6559] border-b-2 border-transparent -mb-px data-[state=active]:border-[#1d1a16] data-[state=active]:bg-transparent data-[state=active]:text-[#1d1a16] data-[state=active]:shadow-none"
-              >
-                Description détaillée
-              </TabsTrigger>
-              <TabsTrigger
-                value="specs"
-                className="rounded-none px-0 py-3 text-sm font-normal text-[#6f6559] border-b-2 border-transparent -mb-px data-[state=active]:border-[#1d1a16] data-[state=active]:bg-transparent data-[state=active]:text-[#1d1a16] data-[state=active]:shadow-none"
-              >
-                Caractéristiques
-              </TabsTrigger>
-            </TabsList>
+        {/* SECTIONS REPLIABLES */}
+        <div className="mt-14 sm:mt-20 max-w-4xl mx-auto">
+          <Accordion type="multiple" defaultValue={['description']} className="border-t border-[#e5e5e5]">
+            <AccordionItem value="description" className="border-[#e5e5e5]">
+              <AccordionTrigger className="py-5 font-headline text-[24px] sm:text-[28px] font-normal hover:no-underline">Description</AccordionTrigger>
+              <AccordionContent>
+                <div
+                  className="prose max-w-none product-description text-[#333333]"
+                  dangerouslySetInnerHTML={{ __html: product.longDescription }}
+                />
+              </AccordionContent>
+            </AccordionItem>
 
-            <TabsContent value="description" className="p-6 sm:p-8 m-0">
-              <div
-                className="prose max-w-none product-description text-gray-800"
-                dangerouslySetInnerHTML={{ __html: product.longDescription }}
-              />
-            </TabsContent>
+            {(topNotes.length > 0 || heartNotes.length > 0 || baseNotes.length > 0) && (
+              <AccordionItem value="notes" className="border-[#e5e5e5]">
+                <AccordionTrigger className="py-5 font-headline text-[24px] sm:text-[28px] font-normal hover:no-underline">Notes olfactives</AccordionTrigger>
+                <AccordionContent>
+                  <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
+                    {[
+                      ['Notes de tête', topNotes],
+                      ['Notes de cœur', heartNotes],
+                      ['Notes de fond', baseNotes],
+                    ].filter(([, notes]) => (notes as string[]).length > 0).map(([label, notes]) => (
+                      <div key={label as string}>
+                        <dt className="text-[11px] uppercase tracking-[0.2em] text-[#666666] mb-2">{label as string}</dt>
+                        <dd className="text-[#333333] capitalize">{(notes as string[]).join(', ')}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </AccordionContent>
+              </AccordionItem>
+            )}
 
-            <TabsContent value="specs" className="p-6 sm:p-8 m-0">
-              <table className="w-full max-w-2xl text-sm border-collapse border border-[#e6ded1]">
-                <tbody>
-                  <tr className="bg-[#faf7f2]">
-                    <th className="border border-[#e6ded1] p-3 text-left font-bold w-1/3">Marque</th>
-                    <td className="border border-[#e6ded1] p-3">{product.brand.name}</td>
-                  </tr>
-                  <tr>
-                    <th className="border border-[#e6ded1] p-3 text-left font-bold">Contenance</th>
-                    <td className="border border-[#e6ded1] p-3">{product.volumeMl || 100} ml</td>
-                  </tr>
-                  <tr className="bg-[#faf7f2]">
-                    <th className="border border-[#e6ded1] p-3 text-left font-bold">Concentration</th>
-                    <td className="border border-[#e6ded1] p-3">Eau de Parfum (EDP)</td>
-                  </tr>
-                  <tr>
-                    <th className="border border-[#e6ded1] p-3 text-left font-bold">Genre</th>
-                    <td className="border border-[#e6ded1] p-3 capitalize">{product.gender}</td>
-                  </tr>
-                  <tr className="bg-[#faf7f2]">
-                    <th className="border border-[#e6ded1] p-3 text-left font-bold">Famille olfactive</th>
-                    <td className="border border-[#e6ded1] p-3">{product.family}</td>
-                  </tr>
-                  <tr>
-                    <th className="border border-[#e6ded1] p-3 text-left font-bold">Conditionnement</th>
-                    <td className="border border-[#e6ded1] p-3">Flacon vaporisateur neuf sous blister</td>
-                  </tr>
-                </tbody>
-              </table>
-            </TabsContent>
-          </Tabs>
+            <AccordionItem value="specs" className="border-[#e5e5e5]">
+              <AccordionTrigger className="py-5 font-headline text-[24px] sm:text-[28px] font-normal hover:no-underline">Caractéristiques</AccordionTrigger>
+              <AccordionContent>
+                <table className="w-full max-w-2xl text-sm border-collapse">
+                  <tbody className="[&_tr]:border-b [&_tr]:border-[#e5e5e5] [&_th]:py-3 [&_th]:pr-4 [&_th]:text-left [&_th]:font-normal [&_th]:text-[#666666] [&_th]:w-1/3 [&_td]:py-3">
+                    <tr><th>Marque</th><td>{product.brand.name}</td></tr>
+                    <tr><th>Contenance</th><td>{product.volumeMl || 100} ml</td></tr>
+                    <tr><th>Concentration</th><td>Eau de parfum</td></tr>
+                    <tr><th>Genre</th><td className="capitalize">{product.gender}</td></tr>
+                    <tr><th>Famille olfactive</th><td>{product.family}</td></tr>
+                    <tr><th>Conditionnement</th><td>Flacon vaporisateur neuf sous blister</td></tr>
+                  </tbody>
+                </table>
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="livraison" className="border-[#e5e5e5]">
+              <AccordionTrigger className="py-5 font-headline text-[24px] sm:text-[28px] font-normal hover:no-underline">Livraison & retours</AccordionTrigger>
+              <AccordionContent>
+                <ul className="space-y-2 text-sm text-[#333333] list-disc pl-5">
+                  <li>Mondial Relay dès 4,10 € · Colissimo domicile 7,10 € · livraison offerte dès 2 parfums.</li>
+                  <li>Expédition depuis la France, colis suivi.</li>
+                  <li>Retour sous 14 jours sur produit neuf non ouvert.</li>
+                </ul>
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="avis" className="border-[#e5e5e5]">
+              <AccordionTrigger className="py-5 font-headline text-[24px] sm:text-[28px] font-normal hover:no-underline">Avis clients</AccordionTrigger>
+              <AccordionContent>
+                <p className="text-sm text-[#555555] mb-3">
+                  Les avis de nos clients sont publiés librement sur Trustpilot. Ils concernent la boutique et ne constituent pas une note de ce parfum.
+                </p>
+                <a
+                  href="https://fr.trustpilot.com/review/dubainegoce.fr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs uppercase tracking-[0.18em] border-b border-black pb-1"
+                >
+                  Lire les avis Trustpilot
+                </a>
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
         </div>
 
         {/* SECTION : VOUS POURRIEZ AUSSI AIMER */}
         {relatedProducts.length > 0 && (
           <section className="mt-12">
-            <div className="flex items-end justify-between border-b border-[#e6ded1] pb-4 mb-8">
-              <h2 className="text-[30px] sm:text-[38px] font-headline font-normal leading-none text-[#1d1a16]">
+            <div className="flex items-end justify-between border-b border-[#e5e5e5] pb-4 mb-8">
+              <h2 className="text-[30px] sm:text-[38px] font-headline font-normal leading-none text-[#0a0a0a]">
                 Vous pourriez aussi aimer
               </h2>
-              <Link href="/shop/all" className="text-xs font-bold uppercase tracking-wider text-[#a8834f] hover:underline">
+              <Link href="/shop/all" className="text-xs font-bold uppercase tracking-wider text-[#111111] hover:underline">
                 Voir tout le catalogue →
               </Link>
             </div>

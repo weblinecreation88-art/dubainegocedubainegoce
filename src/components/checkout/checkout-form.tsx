@@ -148,12 +148,12 @@ export function CheckoutForm({
       <Form {...form}>
         <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-6">
           {/* SECTION 1: Coordonnées & Adresse */}
-          <div className="space-y-4 rounded-none border border-[#d9cfbf] bg-white p-5 sm:p-6 [&_label]:text-xs [&_label]:font-normal [&_label]:text-[#1d1a16] [&_input]:h-12 [&_input]:rounded-none [&_input]:border-[#d9cfbf] [&_input]:bg-white [&_input]:text-[15px] [&_input:focus-visible]:ring-0 [&_input:focus-visible]:border-[#1d1a16] [&_button[role=combobox]]:h-12 [&_button[role=combobox]]:rounded-none [&_button[role=combobox]]:border-[#d9cfbf]">
-            <div className="border-b border-[#eee7dc] pb-3">
-              <h2 className="text-sm font-semibold tracking-wide uppercase text-[#1d1a16]">
+          <div className="space-y-4 rounded-none border border-[#d4d4d4] bg-white p-5 sm:p-6 [&_label]:text-xs [&_label]:font-normal [&_label]:text-[#0a0a0a] [&_input]:h-12 [&_input]:rounded-none [&_input]:border-[#d4d4d4] [&_input]:bg-white [&_input]:text-[15px] [&_input:focus-visible]:ring-0 [&_input:focus-visible]:border-[#0a0a0a] [&_button[role=combobox]]:h-12 [&_button[role=combobox]]:rounded-none [&_button[role=combobox]]:border-[#d4d4d4]">
+            <div className="border-b border-[#eeeeee] pb-3">
+              <h2 className="text-sm font-semibold tracking-wide uppercase text-[#0a0a0a]">
                 1. Vos coordonnées &amp; adresse de facturation
               </h2>
-              <p className="text-xs text-[#6f6559] mt-0.5">
+              <p className="text-xs text-[#666666] mt-0.5">
                 Vos coordonnées seront mémorisées pour vos prochaines commandes en 1 clic.
               </p>
             </div>
@@ -289,12 +289,12 @@ export function CheckoutForm({
           </div>
 
           {/* SECTION 2: Choix du mode de livraison */}
-          <div id="mondial-relay-section" className="space-y-4 rounded-none border border-[#d9cfbf] bg-white p-5 sm:p-6">
-            <div className="border-b border-[#eee7dc] pb-3">
-              <h2 className="text-sm font-semibold tracking-wide uppercase text-[#1d1a16]">
+          <div id="mondial-relay-section" className="space-y-4 rounded-none border border-[#d4d4d4] bg-white p-5 sm:p-6">
+            <div className="border-b border-[#eeeeee] pb-3">
+              <h2 className="text-sm font-semibold tracking-wide uppercase text-[#0a0a0a]">
                 2. Choisissez votre mode de livraison
               </h2>
-              <p className="text-xs text-[#6f6559] mt-0.5">
+              <p className="text-xs text-[#666666] mt-0.5">
                 Sélectionnez le transporteur de votre choix.
               </p>
             </div>
@@ -309,26 +309,26 @@ export function CheckoutForm({
                 }}
                 className={`text-left p-4 rounded-none border transition-all relative ${
                   selectedMethod === 'mondial-relay'
-                    ? 'border-[#1d1a16] bg-[#fbf9f5] ring-1 ring-[#1d1a16]'
-                    : 'border-[#d9cfbf] hover:border-[#1d1a16]/60 bg-white'
+                    ? 'border-[#0a0a0a] bg-[#fbf9f5] ring-1 ring-[#0a0a0a]'
+                    : 'border-[#d4d4d4] hover:border-[#0a0a0a]/60 bg-white'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5">
-                    <div className="p-2 rounded bg-[#eee7dc] text-[#1d1a16] shrink-0">
+                    <div className="p-2 rounded bg-[#eeeeee] text-[#0a0a0a] shrink-0">
                       <Store className="h-5 w-5" />
                     </div>
                     <div>
-                      <div className="font-semibold text-sm text-[#1d1a16] flex items-center gap-1.5">
+                      <div className="font-semibold text-sm text-[#0a0a0a] flex items-center gap-1.5">
                         <span>Mondial Relay</span>
                         <span className="text-[10px] bg-[#e7f3ec] text-[#1b6b3e] font-semibold px-1.5 py-0.5 rounded">
                           Économique
                         </span>
                       </div>
-                      <div className="text-xs text-[#6f6559] mt-0.5">Point Relais &amp; Lockers 24/7 (3-4 jours)</div>
+                      <div className="text-xs text-[#666666] mt-0.5">Point Relais &amp; Lockers 24/7 (3-4 jours)</div>
                     </div>
                   </div>
-                  <span className="font-bold text-sm text-[#1d1a16] shrink-0">
+                  <span className="font-bold text-sm text-[#0a0a0a] shrink-0">
                     {mondialRelayCost === 0 ? (
                       <span className="text-[#1b6b3e] font-bold">OFFERTE</span>
                     ) : (
@@ -336,7 +336,7 @@ export function CheckoutForm({
                     )}
                   </span>
                 </div>
-                <div className="mt-3 text-[11px] text-[#6f6559] flex items-center gap-1">
+                <div className="mt-3 text-[11px] text-[#666666] flex items-center gap-1">
                   <span>✓ Carte interactive des relais ci-dessous</span>
                 </div>
               </button>
@@ -350,21 +350,21 @@ export function CheckoutForm({
                 }}
                 className={`text-left p-4 rounded-none border transition-all relative ${
                   selectedMethod === 'colissimo'
-                    ? 'border-[#1d1a16] bg-[#fbf9f5] ring-1 ring-[#1d1a16]'
-                    : 'border-[#d9cfbf] hover:border-[#1d1a16]/60 bg-white'
+                    ? 'border-[#0a0a0a] bg-[#fbf9f5] ring-1 ring-[#0a0a0a]'
+                    : 'border-[#d4d4d4] hover:border-[#0a0a0a]/60 bg-white'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5">
-                    <div className="p-2 rounded bg-[#eee7dc] text-[#1d1a16] shrink-0">
+                    <div className="p-2 rounded bg-[#eeeeee] text-[#0a0a0a] shrink-0">
                       <Truck className="h-5 w-5" />
                     </div>
                     <div>
-                      <div className="font-semibold text-sm text-[#1d1a16]">Colissimo Domicile</div>
-                      <div className="text-xs text-[#6f6559] mt-0.5">Boîte aux lettres (48h ouvrées)</div>
+                      <div className="font-semibold text-sm text-[#0a0a0a]">Colissimo Domicile</div>
+                      <div className="text-xs text-[#666666] mt-0.5">Boîte aux lettres (48h ouvrées)</div>
                     </div>
                   </div>
-                  <span className="font-bold text-sm text-[#1d1a16] shrink-0">
+                  <span className="font-bold text-sm text-[#0a0a0a] shrink-0">
                     {colissimoCost === 0 ? (
                       <span className="text-[#1b6b3e] font-bold">OFFERTE</span>
                     ) : (
@@ -372,7 +372,7 @@ export function CheckoutForm({
                     )}
                   </span>
                 </div>
-                <div className="mt-3 text-[11px] text-[#6f6559]">
+                <div className="mt-3 text-[11px] text-[#666666]">
                   Livré chez vous par votre facteur La Poste
                 </div>
               </button>
@@ -380,10 +380,10 @@ export function CheckoutForm({
 
             {/* Sélecteur de carte Mondial Relay */}
             {selectedMethod === 'mondial-relay' && (
-              <div className="pt-4 border-t border-[#eee7dc] space-y-3">
+              <div className="pt-4 border-t border-[#eeeeee] space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[#1d1a16] flex items-center gap-1.5">
-                    <MapPin className="h-4 w-4 text-[#b8955f]" />
+                  <div className="text-xs font-semibold uppercase tracking-wider text-[#0a0a0a] flex items-center gap-1.5">
+                    <MapPin className="h-4 w-4 text-[#333333]" />
                     <span>Sélectionnez votre Point Relais ou Locker :</span>
                   </div>
                   {selectedPickupPoint && (
@@ -416,7 +416,7 @@ export function CheckoutForm({
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full inline-flex items-center justify-center gap-2 bg-[#b8955f] hover:bg-[#a8834f] disabled:opacity-60 text-[#1d1a16] h-[52px] px-4 text-xs uppercase tracking-[0.14em] font-semibold transition-colors shadow-sm"
+              className="w-full inline-flex items-center justify-center gap-2 bg-[#0a0a0a] hover:bg-[#333333] disabled:opacity-60 text-white h-[52px] px-4 text-xs uppercase tracking-[0.14em] font-semibold transition-colors shadow-sm"
             >
               {isLoading ? (
                 <>
@@ -433,7 +433,7 @@ export function CheckoutForm({
               )}
             </button>
 
-            <div className="text-center text-xs text-[#6f6559] pt-1">
+            <div className="text-center text-xs text-[#666666] pt-1">
               <PaymentBadges title="Paiement 100% sécurisé via Stripe :" badgeClassName="h-6" />
             </div>
           </div>

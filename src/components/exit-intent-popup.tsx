@@ -79,7 +79,7 @@ export function ExitIntentPopup() {
         <button onClick={() => setIsVisible(false)} className="absolute top-4 right-4 text-foreground/40 hover:text-foreground transition-colors z-10" aria-label="Fermer">
           <X className="h-5 w-5" />
         </button>
-        <div className="h-1 bg-gradient-to-r from-[#c58a3d] via-[#D4AF37] to-[#c58a3d]" />
+        <div className="h-1 bg-[#0a0a0a]" />
         <div className="p-8 md:p-10 text-center">
           {!isDone ? (
             <>

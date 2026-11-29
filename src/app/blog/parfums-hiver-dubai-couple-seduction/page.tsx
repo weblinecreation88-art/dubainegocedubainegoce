@@ -82,7 +82,7 @@ export default function WinterPerfumeGuidePage() {
       <JsonLd data={breadcrumbJsonLd} />
 
       <article className="prose prose-invert prose-headings:font-headline prose-headings:text-primary max-w-none">
-        <div className="relative mb-8 w-full aspect-video overflow-hidden rounded-lg border border-[#e4dac9]">
+        <div className="relative mb-8 w-full aspect-video overflow-hidden rounded-lg border border-[#e0e0e0]">
           <Image
             src="/images/hero/hero-khamrah.jpg"
             alt="Parfums d'hiver de Dubaï aux notes de cannelle, vanille, dattes et ambre"
@@ -187,7 +187,7 @@ export default function WinterPerfumeGuidePage() {
           C&apos;est l&apos;occasion idéale de composer votre vestiaire d&apos;hiver ou de préparer vos coffrets cadeaux : <strong>1 parfum pour Madame + 1 parfum pour Monsieur + 1 parfum mixte à partager</strong> !
         </p>
 
-        <div className="not-prose mt-8 p-6 bg-[#f7f0e6] border border-[#e4dac9] rounded-lg text-[#111827]">
+        <div className="not-prose mt-8 p-6 bg-[#f7f0e6] border border-[#e0e0e0] rounded-lg text-[#111827]">
           <p className="text-sm font-bold text-[#d4a017] uppercase tracking-wider mb-3">
             Les incontournables de l&apos;hiver à 35,00 € TTC
           </p>

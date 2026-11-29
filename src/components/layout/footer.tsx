@@ -51,30 +51,39 @@ const FOOTER_COLUMNS = [
 ];
 
 const socialLinkClass =
-  'h-9 w-9 rounded-full border border-white/20 flex items-center justify-center text-white/80 hover:border-[#b8955f] hover:text-[#b8955f] transition-colors';
+  'h-9 w-9 rounded-full border border-white/20 flex items-center justify-center text-white/80 hover:border-white hover:text-white transition-colors';
 
 export default function Footer() {
   return (
-    <footer id="footer" className="storefront-footer bg-[#1d1a16] text-white">
+    <footer id="footer" className="storefront-footer bg-black text-white">
       <div className="container mx-auto px-5 sm:px-6 pt-14 pb-8 sm:pt-20">
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-10">
           {/* Présentation & contact */}
           <div className="col-span-2 lg:col-span-4 lg:pr-10">
-            <p className="font-headline text-[34px] leading-none mb-5">Dubaï Négoce</p>
+            <Link href="/" aria-label="Accueil Dubaï Négoce" className="inline-block mb-3">
+              <Image
+                src="/brand/logo-dubai-negoce.webp"
+                alt="Dubaï Négoce"
+                width={720}
+                height={700}
+                className="w-40 sm:w-48 h-auto"
+              />
+            </Link>
+            <p className="text-[11px] uppercase tracking-[0.22em] text-white/60 mb-5">Le luxe à petit prix</p>
             <p className="text-[13px] text-white/65 leading-relaxed mb-6 max-w-sm">
               Eaux de parfum authentiques des maisons de Dubaï, en flacons neufs scellés, expédiées depuis la France.
             </p>
             <div className="space-y-2 text-[13px] text-white/85 mb-6">
-              <a href="tel:+33758999726" className="flex items-center gap-2.5 hover:text-[#b8955f] transition-colors">
-                <Phone className="h-4 w-4 text-[#b8955f]" strokeWidth={1.5} /> 07 58 99 97 26
+              <a href="tel:+33758999726" className="flex items-center gap-2.5 hover:text-white/60 transition-colors">
+                <Phone className="h-4 w-4 text-white/60" strokeWidth={1.5} /> 07 58 99 97 26
               </a>
-              <a href="mailto:contact@dubainegoce.fr" className="flex items-center gap-2.5 hover:text-[#b8955f] transition-colors">
-                <Mail className="h-4 w-4 text-[#b8955f]" strokeWidth={1.5} /> contact@dubainegoce.fr
+              <a href="mailto:contact@dubainegoce.fr" className="flex items-center gap-2.5 hover:text-white/60 transition-colors">
+                <Mail className="h-4 w-4 text-white/60" strokeWidth={1.5} /> contact@dubainegoce.fr
               </a>
             </div>
             <Link
               href="/contact"
-              className="inline-block border border-white/70 px-5 py-2.5 text-[11px] uppercase tracking-[0.16em] hover:bg-white hover:text-[#1d1a16] transition-colors"
+              className="inline-block border border-white/70 px-5 py-2.5 text-[11px] uppercase tracking-[0.16em] hover:bg-white hover:text-[#0a0a0a] transition-colors"
             >
               Nous écrire
             </Link>
@@ -86,7 +95,7 @@ export default function Footer() {
               <ul className="space-y-2.5 text-[13px] text-white/85">
                 {column.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="hover:text-[#b8955f] transition-colors">
+                    <Link href={link.href} className="hover:text-white/60 transition-colors">
                       {link.label}
                     </Link>
                   </li>

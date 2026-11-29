@@ -122,17 +122,17 @@ export default function ShopPageContent({
             {/* Fil d'Ariane PrestaShop */}
             <nav
                 aria-label="Fil d'Ariane"
-                className="flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-[#6f6559] mb-6 flex-wrap"
+                className="flex items-center gap-2 text-[11px] uppercase tracking-[0.12em] text-[#666666] mb-6 flex-wrap"
             >
-                <Link href="/" className="hover:text-[#a8834f] font-medium">
+                <Link href="/" className="hover:text-[#666666] font-medium">
                     Accueil
                 </Link>
                 <span className="text-gray-400">&gt;</span>
-                <span className="text-[#1d1a16]">{title}</span>
+                <span className="text-[#0a0a0a]">{title}</span>
                 {activeFilters.q && (
                     <>
                         <span className="text-gray-400">&gt;</span>
-                        <span className="text-[#1d1a16]">Recherche : &laquo; {activeFilters.q} &raquo;</span>
+                        <span className="text-[#0a0a0a]">Recherche : &laquo; {activeFilters.q} &raquo;</span>
                     </>
                 )}
             </nav>
@@ -141,36 +141,36 @@ export default function ShopPageContent({
                 {/* Colonne Gauche PrestaShop sur ordinateur : Filtres + Infos pratiques */}
                 <aside className="hidden lg:block lg:col-span-3 space-y-6">
                     <div className="bg-white">
-                        <h2 className="text-[10px] uppercase tracking-[0.2em] text-[#6f6559] pb-3 border-b border-[#1d1a16]/20">Filtrer</h2>
+                        <h2 className="text-[10px] uppercase tracking-[0.2em] text-[#666666] pb-3 border-b border-[#0a0a0a]/20">Filtrer</h2>
                         <div className="pt-4">
                             {FilterComponent}
                         </div>
                     </div>
 
                     {/* Rappel sobre des conditions de livraison */}
-                    <div className="bg-[#faf7f2] overflow-hidden">
-                        <h3 className="px-4 pt-4 text-[10px] uppercase tracking-[0.2em] text-[#6f6559]">Informations commande</h3>
+                    <div className="bg-[#f5f5f5] overflow-hidden">
+                        <h3 className="px-4 pt-4 text-[10px] uppercase tracking-[0.2em] text-[#666666]">Informations commande</h3>
                         <div className="p-4 space-y-3 text-xs text-gray-700">
                             <div className="flex items-start gap-2.5">
-                                <Truck className="h-4 w-4 text-[#a8834f] shrink-0 mt-0.5" />
+                                <Truck className="h-4 w-4 text-[#111111] shrink-0 mt-0.5" />
                                 <div>
-                                    <strong className="text-[#1d1a16] block">Livraison Mondial Relay suivie</strong>
+                                    <strong className="text-[#0a0a0a] block">Livraison Mondial Relay suivie</strong>
                                     <span>1 parfum : dès 4,10 €</span>
                                     <span className="block font-bold text-[#46a74e] mt-0.5">
                                         Offerte dès 2 parfums
                                     </span>
                                 </div>
                             </div>
-                            <div className="flex items-start gap-2.5 pt-2 border-t border-[#e6ded1]">
-                                <ShieldCheck className="h-4 w-4 text-[#a8834f] shrink-0 mt-0.5" />
+                            <div className="flex items-start gap-2.5 pt-2 border-t border-[#e5e5e5]">
+                                <ShieldCheck className="h-4 w-4 text-[#111111] shrink-0 mt-0.5" />
                                 <div>
-                                    <strong className="text-[#1d1a16] block">Flacons neufs sous blister</strong>
+                                    <strong className="text-[#0a0a0a] block">Flacons neufs sous blister</strong>
                                     <span>Retour accepté sous 14 jours (produit non ouvert).</span>
                                 </div>
                             </div>
-                            <div className="pt-2 border-t border-[#e6ded1]">
-                                <Link href="/faq" className="inline-flex items-center gap-1.5 font-bold text-[#1d1a16] hover:text-[#a8834f]">
-                                    <HelpCircle className="h-3.5 w-3.5 text-[#a8834f]" />
+                            <div className="pt-2 border-t border-[#e5e5e5]">
+                                <Link href="/faq" className="inline-flex items-center gap-1.5 font-bold text-[#0a0a0a] hover:text-[#666666]">
+                                    <HelpCircle className="h-3.5 w-3.5 text-[#111111]" />
                                     <span>Consulter la FAQ</span>
                                 </Link>
                             </div>
@@ -182,14 +182,14 @@ export default function ShopPageContent({
                 <main className="lg:col-span-9 space-y-5">
                     {/* En-tête de catégorie */}
                     <div className="pb-2">
-                        <h1 className="text-[40px] sm:text-[52px] leading-[1.05] font-headline font-normal text-[#1d1a16]">{title}</h1>
-                        <p className="text-sm text-[#5d564c] mt-3 max-w-2xl leading-relaxed">{description}</p>
+                        <h1 className="text-[40px] sm:text-[52px] leading-[1.05] font-headline font-normal text-[#0a0a0a]">{title}</h1>
+                        <p className="text-sm text-[#555555] mt-3 max-w-2xl leading-relaxed">{description}</p>
                     </div>
 
                     {/* Barre de tri et filtre mobile (.content_sortPagiBar) */}
-                    <div className="border-y border-[#e6ded1] py-3 flex flex-wrap justify-between items-center gap-3">
-                        <p className="text-xs text-[#5d564c]">
-                            Il y a <span className="text-[#1d1a16]">{sortedProducts.length}</span> produit{sortedProducts.length !== 1 ? 's' : ''}
+                    <div className="border-y border-[#e5e5e5] py-3 flex flex-wrap justify-between items-center gap-3">
+                        <p className="text-xs text-[#555555]">
+                            Il y a <span className="text-[#0a0a0a]">{sortedProducts.length}</span> produit{sortedProducts.length !== 1 ? 's' : ''}
                         </p>
 
                         <div className="flex items-center gap-2.5">
@@ -197,14 +197,14 @@ export default function ShopPageContent({
                             <div className="lg:hidden">
                                 <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
                                     <SheetTrigger asChild>
-                                        <Button variant="outline" size="sm" className="bg-white border-[#1d1a16]/40 rounded-none text-[#1d1a16] font-normal text-xs h-9">
-                                            <Filter className="mr-1.5 h-3.5 w-3.5 text-[#a8834f]" />
+                                        <Button variant="outline" size="sm" className="bg-white border-[#0a0a0a]/40 rounded-none text-[#0a0a0a] font-normal text-xs h-9">
+                                            <Filter className="mr-1.5 h-3.5 w-3.5 text-[#111111]" />
                                             Filtrer
                                         </Button>
                                     </SheetTrigger>
-                                    <SheetContent side="left" className="p-0 flex flex-col bg-white text-[#1d1a16]">
-                                        <SheetHeader className="p-5 bg-[#f3ede3] border-b border-[#e6ded1]">
-                                            <SheetTitle className="font-headline font-normal text-2xl text-[#1d1a16] text-left">Filtrer les parfums</SheetTitle>
+                                    <SheetContent side="left" className="p-0 flex flex-col bg-white text-[#0a0a0a]">
+                                        <SheetHeader className="p-5 bg-[#efefef] border-b border-[#e5e5e5]">
+                                            <SheetTitle className="font-headline font-normal text-2xl text-[#0a0a0a] text-left">Filtrer les parfums</SheetTitle>
                                             <SheetDescription className="sr-only">
                                                 Appliquez des filtres par marque, genre ou famille olfactive
                                             </SheetDescription>
@@ -212,10 +212,10 @@ export default function ShopPageContent({
                                         <ScrollArea className="flex-1 p-4">
                                             {FilterComponent}
                                         </ScrollArea>
-                                        <SheetFooter className="p-4 border-t border-[#e6ded1] bg-[#faf7f2]">
+                                        <SheetFooter className="p-4 border-t border-[#e5e5e5] bg-[#f5f5f5]">
                                             <Button
                                                 onClick={() => setIsSheetOpen(false)}
-                                                className="w-full bg-[#a8834f] hover:bg-[#8c6c3f] text-white font-bold uppercase text-xs"
+                                                className="w-full bg-[#111111] hover:bg-[#333333] text-white font-bold uppercase text-xs"
                                             >
                                                 Afficher les {sortedProducts.length} parfums
                                             </Button>

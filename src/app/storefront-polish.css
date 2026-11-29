@@ -1,5 +1,5 @@
 /* Identité « maison » : crème, encre, or doux, titres en Cormorant. */
-body { background-color: #ffffff; color: #1d1a16; }
+body { background-color: #ffffff; color: #0a0a0a; }
 
 /* Cormorant n'a pas de graisse 700 : les anciens titres en gras restent élégants. */
 .font-headline.font-bold,
@@ -17,10 +17,15 @@ body:has(.storefront-cookie) .storefront-advisor-panel { bottom: calc(var(--cook
 .storefront-home a:focus-visible,
 .storefront-header a:focus-visible,
 .storefront-header button:focus-visible,
-.storefront-footer a:focus-visible { outline: 2px solid #a8834f; outline-offset: 4px; }
+.storefront-footer a:focus-visible { outline: 2px solid #111111; outline-offset: 4px; }
 @media (max-width: 767px) {
   body:has(.storefront-cookie) { --cookie-clearance: 124px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .storefront-product *, .storefront-hero * { transition: none !important; }
 }
+
+/* Bandeau défilant : deux copies du message, on décale de la moitié pour boucler sans saut. */
+@keyframes dn-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.dn-marquee { animation: dn-marquee 40s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .dn-marquee { animation: none; } }

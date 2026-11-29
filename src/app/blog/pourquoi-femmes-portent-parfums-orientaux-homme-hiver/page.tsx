@@ -82,7 +82,7 @@ export default function UnisexCuriosityBlogPostPage() {
       <JsonLd data={breadcrumbJsonLd} />
 
       <article className="prose prose-invert prose-headings:font-headline prose-headings:text-primary max-w-none">
-        <div className="relative mb-8 w-full aspect-video overflow-hidden rounded-lg border border-[#e4dac9]">
+        <div className="relative mb-8 w-full aspect-video overflow-hidden rounded-lg border border-[#e0e0e0]">
           <Image
             src="/images/hero/hero-tudor.jpg"
             alt="Parfum oriental boisé, épicé et floral de Dubaï"
@@ -154,7 +154,7 @@ export default function UnisexCuriosityBlogPostPage() {
           L&apos;avantage du tarif unique à <strong>35,00 € TTC</strong> chez <strong>Dubaï Négoce</strong>, c&apos;est que vous pouvez sortir des sentiers battus sans dépenser 200 € dans un flacon de niche. Et dès 3 flacons dans votre panier, la <strong>livraison Colissimo à domicile est offerte</strong>.
         </p>
 
-        <div className="not-prose mt-8 p-6 bg-[#f7f0e6] border border-[#e4dac9] rounded-lg text-[#111827]">
+        <div className="not-prose mt-8 p-6 bg-[#f7f0e6] border border-[#e0e0e0] rounded-lg text-[#111827]">
           <p className="text-sm font-bold text-[#d4a017] uppercase tracking-wider mb-3">
             Les 5 parfums de caractère à oser cet hiver (35,00 € TTC)
           </p>

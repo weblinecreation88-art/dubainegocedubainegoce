@@ -229,6 +229,13 @@ export function FaqChatbot() {
     }
   };
 
+  // Ouverture depuis un bouton de la page (bloc « Du mal à choisir ? » de l'accueil).
+  useEffect(() => {
+    const onOpen = (event: Event) => openChat(Boolean((event as CustomEvent<{ advisor?: boolean }>).detail?.advisor));
+    window.addEventListener('dn:open-advisor', onOpen);
+    return () => window.removeEventListener('dn:open-advisor', onOpen);
+  });
+
   const lastIndex = messages.length - 1;
 
   return (

@@ -403,7 +403,7 @@ export default function CartPage() {
   if (!isClient) {
     return (
       <div className="container mx-auto px-4 py-20 text-center">
-        <div className="animate-spin rounded-full h-10 w-10 border-b border-[#1d1a16] mx-auto" />
+        <div className="animate-spin rounded-full h-10 w-10 border-b border-[#0a0a0a] mx-auto" />
       </div>
     );
   }
@@ -412,14 +412,14 @@ export default function CartPage() {
     return (
       <div className="bg-white min-h-[60vh] flex items-center">
         <div className="container mx-auto px-6 py-20 text-center max-w-lg">
-          <p className="text-[11px] tracking-[0.22em] uppercase text-[#6f6559] mb-3">Panier</p>
-          <h1 className="font-headline font-normal text-4xl sm:text-5xl text-[#1d1a16] mb-4">Votre sélection est vide</h1>
-          <p className="text-sm text-[#5d564c] leading-relaxed mb-8">
+          <p className="text-[11px] tracking-[0.22em] uppercase text-[#666666] mb-3">Panier</p>
+          <h1 className="font-headline font-normal text-4xl sm:text-5xl text-[#0a0a0a] mb-4">Votre sélection est vide</h1>
+          <p className="text-sm text-[#555555] leading-relaxed mb-8">
             Parcourez notre collection pour découvrir les grands classiques de la parfumerie orientale.
           </p>
           <Link
             href="/shop/all"
-            className="inline-flex items-center justify-center bg-[#1d1a16] hover:bg-[#332e27] text-white px-8 py-3.5 text-xs uppercase tracking-[0.14em] transition-colors"
+            className="inline-flex items-center justify-center bg-[#0a0a0a] hover:bg-[#332e27] text-white px-8 py-3.5 text-xs uppercase tracking-[0.14em] transition-colors"
           >
             Découvrir nos parfums
           </Link>
@@ -431,37 +431,37 @@ export default function CartPage() {
   const isCartStep = mainStep === 'review-cart';
 
   const orderSummary = (
-    <div className="bg-[#faf7f2] border border-[#e6ded1] p-6 sm:p-8">
-      <h2 className="font-headline font-normal text-[30px] leading-none text-[#1d1a16] mb-6">Votre commande</h2>
+    <div className="bg-[#f5f5f5] border border-[#e5e5e5] p-6 sm:p-8">
+      <h2 className="font-headline font-normal text-[30px] leading-none text-[#0a0a0a] mb-6">Votre commande</h2>
 
-      <div className="flex justify-between text-[10px] uppercase tracking-[0.16em] text-[#6f6559] pb-3 border-b border-[#1d1a16]/20">
+      <div className="flex justify-between text-[10px] uppercase tracking-[0.16em] text-[#666666] pb-3 border-b border-[#0a0a0a]/20">
         <span>Produit</span>
         <span>Sous-total</span>
       </div>
-      <div className="divide-y divide-[#e6ded1]">
+      <div className="divide-y divide-[#e5e5e5]">
         {cart.map((item) => (
           <div key={item.id} className="flex justify-between gap-4 py-3.5 text-[13px]">
-            <span className="text-[#4a443c] min-w-0">
-              {item.name} <span className="text-[#1d1a16]">× {item.quantity}</span>
+            <span className="text-[#444444] min-w-0">
+              {item.name} <span className="text-[#0a0a0a]">× {item.quantity}</span>
             </span>
-            <span className="font-medium text-[#1d1a16] whitespace-nowrap">{formatEuro(item.price * item.quantity)}</span>
+            <span className="font-medium text-[#0a0a0a] whitespace-nowrap">{formatEuro(item.price * item.quantity)}</span>
           </div>
         ))}
       </div>
 
-      <div className="space-y-3 pt-4 border-t border-[#1d1a16]/20 text-[13px]">
+      <div className="space-y-3 pt-4 border-t border-[#0a0a0a]/20 text-[13px]">
         <div className="flex justify-between">
-          <span className="text-[#4a443c]">Sous-total</span>
-          <span className="font-medium text-[#1d1a16]">{formatEuro(subtotal)}</span>
+          <span className="text-[#444444]">Sous-total</span>
+          <span className="font-medium text-[#0a0a0a]">{formatEuro(subtotal)}</span>
         </div>
         {appliedPromo && (
           <div className="flex justify-between gap-4">
-            <span className="text-[#4a443c]">
-              Code <span className="uppercase text-[#1d1a16]">{appliedPromo.code}</span> ({appliedPromo.label}){' '}
+            <span className="text-[#444444]">
+              Code <span className="uppercase text-[#0a0a0a]">{appliedPromo.code}</span> ({appliedPromo.label}){' '}
               <button
                 type="button"
                 onClick={() => setAppliedPromo(null)}
-                className="ml-1 text-[11px] text-[#6f6559] underline underline-offset-2 hover:text-red-700"
+                className="ml-1 text-[11px] text-[#666666] underline underline-offset-2 hover:text-red-700"
               >
                 Retirer
               </button>
@@ -470,32 +470,32 @@ export default function CartPage() {
           </div>
         )}
         <div className="pt-2 pb-2">
-          <p className="text-[10px] uppercase tracking-[0.16em] text-[#6f6559] mb-2 font-medium">Mode de livraison</p>
+          <p className="text-[10px] uppercase tracking-[0.16em] text-[#666666] mb-2 font-medium">Mode de livraison</p>
           <div className="space-y-2">
             <button
               type="button"
               onClick={() => setFormShippingMethod('mondial-relay')}
               className={`w-full text-left flex items-center justify-between p-3 border transition-colors text-xs ${
                 formShippingMethod === 'mondial-relay'
-                  ? 'border-[#1d1a16] bg-white ring-1 ring-[#1d1a16]'
-                  : 'border-[#d9cfbf] hover:border-[#1d1a16]/60 bg-transparent'
+                  ? 'border-[#0a0a0a] bg-white ring-1 ring-[#0a0a0a]'
+                  : 'border-[#d4d4d4] hover:border-[#0a0a0a]/60 bg-transparent'
               }`}
             >
               <div className="flex items-center gap-2.5">
-                <div className="w-4 h-4 rounded-full border border-[#1d1a16] flex items-center justify-center">
-                  {formShippingMethod === 'mondial-relay' && <div className="w-2 h-2 rounded-full bg-[#1d1a16]" />}
+                <div className="w-4 h-4 rounded-full border border-[#0a0a0a] flex items-center justify-center">
+                  {formShippingMethod === 'mondial-relay' && <div className="w-2 h-2 rounded-full bg-[#0a0a0a]" />}
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <span className="font-semibold text-[#1d1a16]">Mondial Relay</span>
+                    <span className="font-semibold text-[#0a0a0a]">Mondial Relay</span>
                     <span className="text-[9px] bg-[#e7f3ec] text-[#1b6b3e] font-semibold px-1 py-0.5 rounded">
                       Économique
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#6f6559]">Point Relais &amp; Lockers 24/7</p>
+                  <p className="text-[11px] text-[#666666]">Point Relais &amp; Lockers 24/7</p>
                 </div>
               </div>
-              <span className="font-bold text-[#1d1a16]">
+              <span className="font-bold text-[#0a0a0a]">
                 {mondialRelayCost === 0 ? <span className="text-[#1b6b3e]">Offerte</span> : formatEuro(mondialRelayCost)}
               </span>
             </button>
@@ -505,27 +505,27 @@ export default function CartPage() {
               onClick={() => setFormShippingMethod('colissimo')}
               className={`w-full text-left flex items-center justify-between p-3 border transition-colors text-xs ${
                 formShippingMethod === 'colissimo'
-                  ? 'border-[#1d1a16] bg-white ring-1 ring-[#1d1a16]'
-                  : 'border-[#d9cfbf] hover:border-[#1d1a16]/60 bg-transparent'
+                  ? 'border-[#0a0a0a] bg-white ring-1 ring-[#0a0a0a]'
+                  : 'border-[#d4d4d4] hover:border-[#0a0a0a]/60 bg-transparent'
               }`}
             >
               <div className="flex items-center gap-2.5">
-                <div className="w-4 h-4 rounded-full border border-[#1d1a16] flex items-center justify-center">
-                  {formShippingMethod === 'colissimo' && <div className="w-2 h-2 rounded-full bg-[#1d1a16]" />}
+                <div className="w-4 h-4 rounded-full border border-[#0a0a0a] flex items-center justify-center">
+                  {formShippingMethod === 'colissimo' && <div className="w-2 h-2 rounded-full bg-[#0a0a0a]" />}
                 </div>
                 <div>
-                  <span className="font-semibold text-[#1d1a16]">Colissimo Domicile</span>
-                  <p className="text-[11px] text-[#6f6559]">Boîte aux lettres (48h)</p>
+                  <span className="font-semibold text-[#0a0a0a]">Colissimo Domicile</span>
+                  <p className="text-[11px] text-[#666666]">Boîte aux lettres (48h)</p>
                 </div>
               </div>
-              <span className="font-bold text-[#1d1a16]">
+              <span className="font-bold text-[#0a0a0a]">
                 {colissimoCost === 0 ? <span className="text-[#1b6b3e]">Offerte</span> : formatEuro(colissimoCost)}
               </span>
             </button>
           </div>
 
           {formShippingMethod === 'mondial-relay' && (
-            <div className="mt-2 text-[11px] text-[#6f6559] flex items-center justify-between bg-white p-2.5 border border-[#e6ded1]">
+            <div className="mt-2 text-[11px] text-[#666666] flex items-center justify-between bg-white p-2.5 border border-[#e5e5e5]">
               <span className="min-w-0 truncate">
                 {selectedPickupPoint ? (
                   <span className="text-[#1b6b3e] font-medium">✓ {selectedPickupPoint.name} ({selectedPickupPoint.postalCode})</span>
@@ -536,24 +536,24 @@ export default function CartPage() {
               <button
                 type="button"
                 onClick={() => setMainStep('checkout-form')}
-                className="text-[#1d1a16] underline underline-offset-2 hover:text-[#b8955f] text-[10px] uppercase font-semibold ml-2 shrink-0"
+                className="text-[#0a0a0a] underline underline-offset-2 hover:text-[#333333] text-[10px] uppercase font-semibold ml-2 shrink-0"
               >
                 {selectedPickupPoint ? 'Changer' : 'Choisir'}
               </button>
             </div>
           )}
         </div>
-        <div className="flex justify-between items-baseline pt-4 border-t border-[#1d1a16]/20">
-          <span className="text-[#1d1a16]">
-            Total <span className="text-[11px] text-[#6f6559]">TVA incluse</span>
+        <div className="flex justify-between items-baseline pt-4 border-t border-[#0a0a0a]/20">
+          <span className="text-[#0a0a0a]">
+            Total <span className="text-[11px] text-[#666666]">TVA incluse</span>
           </span>
-          <span className="text-xl font-medium text-[#1d1a16]">{formatEuro(total)}</span>
+          <span className="text-xl font-medium text-[#0a0a0a]">{formatEuro(total)}</span>
         </div>
       </div>
 
       {!appliedPromo && (
         <form onSubmit={handleApplyPromo} className="mt-6">
-          <label htmlFor="promo-code" className="block text-[10px] uppercase tracking-[0.16em] text-[#6f6559] mb-2">
+          <label htmlFor="promo-code" className="block text-[10px] uppercase tracking-[0.16em] text-[#666666] mb-2">
             Code promo
           </label>
           <div className="flex">
@@ -567,12 +567,12 @@ export default function CartPage() {
               }}
               placeholder="Saisissez votre code"
               autoComplete="off"
-              className="flex-1 min-w-0 h-11 px-3 border border-[#d9cfbf] border-r-0 bg-white text-sm uppercase placeholder:normal-case placeholder:text-[#9a9186] focus:outline-none focus:border-[#1d1a16]"
+              className="flex-1 min-w-0 h-11 px-3 border border-[#d4d4d4] border-r-0 bg-white text-sm uppercase placeholder:normal-case placeholder:text-[#9a9186] focus:outline-none focus:border-[#0a0a0a]"
             />
             <button
               type="submit"
               disabled={isCheckingPromo || !promoInput.trim()}
-              className="h-11 px-4 border border-[#1d1a16] text-[11px] uppercase tracking-[0.14em] text-[#1d1a16] hover:bg-[#1d1a16] hover:text-white disabled:opacity-50 transition-colors"
+              className="h-11 px-4 border border-[#0a0a0a] text-[11px] uppercase tracking-[0.14em] text-[#0a0a0a] hover:bg-[#0a0a0a] hover:text-white disabled:opacity-50 transition-colors"
             >
               {isCheckingPromo ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Appliquer'}
             </button>
@@ -587,7 +587,7 @@ export default function CartPage() {
             type="button"
             onClick={handlePrimaryCheckoutClick}
             disabled={isCheckingOut}
-            className="mt-7 w-full inline-flex items-center justify-center gap-2 bg-[#b8955f] hover:bg-[#a8834f] disabled:opacity-60 text-[#1d1a16] h-[52px] text-xs uppercase tracking-[0.14em] transition-colors font-medium shadow-sm"
+            className="mt-7 w-full inline-flex items-center justify-center gap-2 bg-[#0a0a0a] hover:bg-[#333333] disabled:opacity-60 text-white h-[52px] text-xs uppercase tracking-[0.14em] transition-colors font-medium shadow-sm"
           >
             {isCheckingOut ? (
               <>
@@ -604,9 +604,9 @@ export default function CartPage() {
             )}
           </button>
           {!user && (
-            <p className="mt-4 text-center text-xs text-[#6f6559]">
+            <p className="mt-4 text-center text-xs text-[#666666]">
               Déjà client ?{' '}
-              <Link href="/login?redirect=/cart" className="text-[#1d1a16] underline underline-offset-4">
+              <Link href="/login?redirect=/cart" className="text-[#0a0a0a] underline underline-offset-4">
                 Se connecter pour commander en 1 clic
               </Link>
             </p>
@@ -614,7 +614,7 @@ export default function CartPage() {
         </>
       )}
 
-      <div className="mt-7 pt-6 border-t border-[#e6ded1]">
+      <div className="mt-7 pt-6 border-t border-[#e5e5e5]">
         <PaymentBadges showTitle={false} badgeClassName="h-6" />
         <CheckoutReassurance />
       </div>
@@ -624,13 +624,13 @@ export default function CartPage() {
   return (
     <div className="bg-white">
       {/* EN-TÊTE ÉDITORIAL + ÉTAPES */}
-      <div className="bg-[#f3ede3]">
+      <div className="bg-[#efefef]">
         <div className="container mx-auto px-5 sm:px-6 max-w-6xl pt-10 pb-8 sm:pt-14 sm:pb-10">
-          <p className="text-[11px] tracking-[0.22em] uppercase text-[#6f6559] mb-4">Dubaï Négoce</p>
-          <h1 className="font-headline font-normal text-[44px] sm:text-6xl leading-[1.02] text-[#1d1a16] mb-4">
+          <p className="text-[11px] tracking-[0.22em] uppercase text-[#666666] mb-4">Dubaï Négoce</p>
+          <h1 className="font-headline font-normal text-[44px] sm:text-6xl leading-[1.02] text-[#0a0a0a] mb-4">
             {isCartStep ? 'Votre panier.' : 'Votre commande.'}
           </h1>
-          <p className="text-sm text-[#5d564c] leading-relaxed max-w-lg mb-8">
+          <p className="text-sm text-[#555555] leading-relaxed max-w-lg mb-8">
             {isCartStep
               ? `${totalItems} parfum${totalItems > 1 ? 's' : ''} sélectionné${totalItems > 1 ? 's' : ''}. Vérifiez votre sélection avant de commander.`
               : 'Renseignez vos coordonnées et choisissez votre mode de livraison.'}
@@ -641,14 +641,14 @@ export default function CartPage() {
                 type="button"
                 onClick={() => setMainStep('review-cart')}
                 disabled={isCheckingOut}
-                className={`pb-2 border-b ${isCartStep ? 'border-[#1d1a16] text-[#1d1a16]' : 'border-transparent text-[#6f6559] hover:text-[#1d1a16]'}`}
+                className={`pb-2 border-b ${isCartStep ? 'border-[#0a0a0a] text-[#0a0a0a]' : 'border-transparent text-[#666666] hover:text-[#0a0a0a]'}`}
               >
-                <span className="text-[#6f6559] mr-2">01</span>Panier
+                <span className="text-[#666666] mr-2">01</span>Panier
               </button>
             </li>
             <li>
-              <span className={`inline-block pb-2 border-b ${!isCartStep ? 'border-[#1d1a16] text-[#1d1a16]' : 'border-transparent text-[#6f6559]'}`}>
-                <span className="text-[#6f6559] mr-2">02</span>Commande
+              <span className={`inline-block pb-2 border-b ${!isCartStep ? 'border-[#0a0a0a] text-[#0a0a0a]' : 'border-transparent text-[#666666]'}`}>
+                <span className="text-[#666666] mr-2">02</span>Commande
               </span>
             </li>
           </ol>
@@ -662,22 +662,22 @@ export default function CartPage() {
               <>
                 {/* Jauge de livraison offerte */}
                 <div className="mb-8">
-                  <p className="text-[13px] text-[#4a443c] mb-3">
+                  <p className="text-[13px] text-[#444444] mb-3">
                     {remainingItemsForFreeShipping > 0 ? (
                       <>
                         Plus que{' '}
-                        <span className="text-[#1d1a16] font-medium">
+                        <span className="text-[#0a0a0a] font-medium">
                           {remainingItemsForFreeShipping} parfum{remainingItemsForFreeShipping > 1 ? 's' : ''}
                         </span>{' '}
                         pour profiter de la livraison offerte.
                       </>
                     ) : (
-                      <span className="text-[#1d1a16] font-medium text-green-700">✓ La livraison vous est offerte.</span>
+                      <span className="text-[#0a0a0a] font-medium text-green-700">✓ La livraison vous est offerte.</span>
                     )}
                   </p>
                   <div className="w-full bg-[#ebe3d6] h-[3px] overflow-hidden">
                     <div
-                      className="bg-[#a8834f] h-full transition-all duration-500"
+                      className="bg-[#111111] h-full transition-all duration-500"
                       style={{ width: `${freeShippingProgress}%` }}
                     />
                   </div>
@@ -685,23 +685,23 @@ export default function CartPage() {
 
                 {/* Adresse enregistrée : commande en 1 clic */}
                 {hasReadyAddress && savedUserAddress && (
-                  <div className="mb-8 p-5 border border-[#e6ded1] flex items-start justify-between gap-4">
+                  <div className="mb-8 p-5 border border-[#e5e5e5] flex items-start justify-between gap-4">
                     <div className="text-[13px] space-y-1 min-w-0">
-                      <p className="text-[10px] uppercase tracking-[0.16em] text-[#6f6559] mb-2">Livraison à</p>
-                      <p className="text-[#1d1a16]">
+                      <p className="text-[10px] uppercase tracking-[0.16em] text-[#666666] mb-2">Livraison à</p>
+                      <p className="text-[#0a0a0a]">
                         {savedUserAddress.firstName} {savedUserAddress.lastName}
                       </p>
-                      <p className="text-[#5d564c]">
+                      <p className="text-[#555555]">
                         {savedUserAddress.address}, {savedUserAddress.postalCode} {savedUserAddress.city} ({savedUserAddress.country})
                       </p>
-                      <p className="text-[#6f6559] text-xs">
+                      <p className="text-[#666666] text-xs">
                         {savedUserAddress.phone} · {savedUserAddress.email}
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => setMainStep('checkout-form')}
-                      className="shrink-0 text-[11px] uppercase tracking-[0.14em] text-[#1d1a16] border-b border-[#1d1a16]/40 hover:border-[#1d1a16] pb-0.5"
+                      className="shrink-0 text-[11px] uppercase tracking-[0.14em] text-[#0a0a0a] border-b border-[#0a0a0a]/40 hover:border-[#0a0a0a] pb-0.5"
                     >
                       Modifier
                     </button>
@@ -709,30 +709,30 @@ export default function CartPage() {
                 )}
 
                 {/* Articles */}
-                <div className="border-t border-[#1d1a16]/20">
+                <div className="border-t border-[#0a0a0a]/20">
                   {cart.map((item) => (
-                    <div key={item.id} className="flex gap-4 sm:gap-6 py-6 border-b border-[#e6ded1]">
-                      <Link href={`/parfum/${item.slug}`} className="relative w-20 h-24 sm:w-24 sm:h-28 shrink-0 bg-[#f3ede3] overflow-hidden">
+                    <div key={item.id} className="flex gap-4 sm:gap-6 py-6 border-b border-[#e5e5e5]">
+                      <Link href={`/parfum/${item.slug}`} className="relative w-20 h-24 sm:w-24 sm:h-28 shrink-0 bg-[#efefef] overflow-hidden">
                         <Image src={item.image} alt={item.name} fill sizes="96px" className="object-contain p-2 mix-blend-multiply" />
                       </Link>
                       <div className="flex-1 min-w-0 flex flex-col">
                         <div className="flex justify-between gap-4">
                           <Link
                             href={`/parfum/${item.slug}`}
-                            className="font-headline text-[22px] leading-tight text-[#1d1a16] hover:text-[#a8834f] transition-colors"
+                            className="font-headline text-[22px] leading-tight text-[#0a0a0a] hover:text-[#666666] transition-colors"
                           >
                             {item.name}
                           </Link>
-                          <p className="text-sm font-medium text-[#1d1a16] whitespace-nowrap">
+                          <p className="text-sm font-medium text-[#0a0a0a] whitespace-nowrap">
                             {formatEuro(item.price * item.quantity)}
                           </p>
                         </div>
-                        <p className="text-xs text-[#6f6559] mt-1">{formatEuro(item.price)} l&apos;unité</p>
+                        <p className="text-xs text-[#666666] mt-1">{formatEuro(item.price)} l&apos;unité</p>
                         <div className="mt-auto pt-4 flex items-center justify-between">
-                          <div className="flex items-center border border-[#e6ded1]">
+                          <div className="flex items-center border border-[#e5e5e5]">
                             <button
                               onClick={() => updateQuantity(item.id, Math.max(1, item.quantity - 1))}
-                              className="w-9 h-9 flex items-center justify-center text-[#6f6559] hover:text-[#1d1a16]"
+                              className="w-9 h-9 flex items-center justify-center text-[#666666] hover:text-[#0a0a0a]"
                               aria-label="Diminuer la quantité"
                             >
                               −
@@ -740,7 +740,7 @@ export default function CartPage() {
                             <span className="text-sm w-8 text-center">{item.quantity}</span>
                             <button
                               onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                              className="w-9 h-9 flex items-center justify-center text-[#6f6559] hover:text-[#1d1a16]"
+                              className="w-9 h-9 flex items-center justify-center text-[#666666] hover:text-[#0a0a0a]"
                               aria-label="Augmenter la quantité"
                             >
                               +
@@ -748,7 +748,7 @@ export default function CartPage() {
                           </div>
                           <button
                             onClick={() => removeFromCart(item.id)}
-                            className="text-xs text-[#6f6559] hover:text-red-700 underline underline-offset-4 transition-colors"
+                            className="text-xs text-[#666666] hover:text-red-700 underline underline-offset-4 transition-colors"
                           >
                             Retirer
                           </button>
@@ -759,11 +759,11 @@ export default function CartPage() {
                 </div>
 
                 <div className="flex justify-between items-center pt-6 text-xs">
-                  <Link href="/shop/all" className="inline-flex items-center gap-1 text-[#1d1a16] hover:text-[#a8834f]">
+                  <Link href="/shop/all" className="inline-flex items-center gap-1 text-[#0a0a0a] hover:text-[#666666]">
                     <ChevronLeft className="h-3.5 w-3.5" />
                     Continuer mes achats
                   </Link>
-                  <button onClick={clearCart} className="text-[#6f6559] hover:text-red-700 underline underline-offset-4">
+                  <button onClick={clearCart} className="text-[#666666] hover:text-red-700 underline underline-offset-4">
                     Vider le panier
                   </button>
                 </div>
@@ -771,11 +771,11 @@ export default function CartPage() {
             ) : (
               <>
                 <div className="flex items-center justify-between mb-7">
-                  <h2 className="font-headline font-normal text-[32px] leading-none text-[#1d1a16]">Détails de livraison</h2>
+                  <h2 className="font-headline font-normal text-[32px] leading-none text-[#0a0a0a]">Détails de livraison</h2>
                   <button
                     type="button"
                     onClick={() => setMainStep('review-cart')}
-                    className="text-xs text-[#6f6559] hover:text-[#1d1a16] flex items-center gap-1"
+                    className="text-xs text-[#666666] hover:text-[#0a0a0a] flex items-center gap-1"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
                     Retour au panier

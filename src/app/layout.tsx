@@ -51,12 +51,12 @@ const reassurances = [
 
 const ReassuranceSection = () => {
   return (
-    <section className="storefront-reassurance bg-white border-t border-[#e6ded1]">
+    <section className="storefront-reassurance bg-white border-t border-[#e5e5e5]">
       <div className="container mx-auto px-5 sm:px-6 py-10 sm:py-12 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8">
         {reassurances.map((item) => (
           <Link key={item.title} href={item.href} className="group block">
-            <h3 className="text-[13px] text-[#1d1a16] group-hover:text-[#a8834f] transition-colors">{item.title}</h3>
-            <p className="text-[12px] text-[#6f6559] leading-relaxed mt-1">{item.description}</p>
+            <h3 className="text-[13px] text-[#0a0a0a] group-hover:text-[#666666] transition-colors">{item.title}</h3>
+            <p className="text-[12px] text-[#666666] leading-relaxed mt-1">{item.description}</p>
           </Link>
         ))}
       </div>

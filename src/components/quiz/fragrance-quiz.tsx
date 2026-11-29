@@ -98,10 +98,10 @@ export function FragranceQuiz() {
   };
 
   const getBtnClass = (isSelected: boolean) => 
-    `p-5 rounded-xl border flex items-center gap-4 text-left transition-all duration-300 ${isSelected ? 'border-[#c9a96e] bg-[#c9a96e]/5 shadow-[0_0_20px_rgba(201,169,110,0.15)] ring-1 ring-[#c9a96e]/50' : 'border-gray-200 hover:border-[#c9a96e]/50 hover:shadow-lg hover:bg-gray-50/50 dark:border-gray-800 dark:hover:bg-white/5'}`;
+    `p-5 rounded-xl border flex items-center gap-4 text-left transition-all duration-300 ${isSelected ? 'border-[#111111] bg-[#111111]/5 shadow-[0_0_20px_rgba(201,169,110,0.15)] ring-1 ring-[#111111]/50' : 'border-gray-200 hover:border-[#111111]/50 hover:shadow-lg hover:bg-gray-50/50 dark:border-gray-800 dark:hover:bg-white/5'}`;
 
   const getGridBtnClass = (isSelected: boolean) => 
-    `p-6 rounded-xl border flex flex-col items-center justify-center gap-3 text-center transition-all duration-300 ${isSelected ? 'border-[#c9a96e] bg-[#c9a96e]/5 shadow-[0_0_20px_rgba(201,169,110,0.15)] ring-1 ring-[#c9a96e]/50' : 'border-gray-200 hover:border-[#c9a96e]/50 hover:shadow-lg hover:bg-gray-50/50 dark:border-gray-800 dark:hover:bg-white/5'}`;
+    `p-6 rounded-xl border flex flex-col items-center justify-center gap-3 text-center transition-all duration-300 ${isSelected ? 'border-[#111111] bg-[#111111]/5 shadow-[0_0_20px_rgba(201,169,110,0.15)] ring-1 ring-[#111111]/50' : 'border-gray-200 hover:border-[#111111]/50 hover:shadow-lg hover:bg-gray-50/50 dark:border-gray-800 dark:hover:bg-white/5'}`;
 
   return (
     <div className="w-full max-w-2xl mx-auto bg-white/95 backdrop-blur-xl dark:bg-[#0f1726]/95 rounded-2xl shadow-2xl overflow-hidden border border-gray-100/50 dark:border-white/10 min-h-[520px] flex flex-col relative">
@@ -121,7 +121,7 @@ export function FragranceQuiz() {
           </div>
           <div className="flex gap-2">
             {[0, 1, 2, 3].map((i) => (
-              <div key={i} className={`h-1 rounded-full transition-all duration-500 ${i <= step ? 'w-8 bg-[#c9a96e] shadow-[0_0_8px_rgba(201,169,110,0.5)]' : 'w-4 bg-gray-200 dark:bg-gray-800'}`} />
+              <div key={i} className={`h-1 rounded-full transition-all duration-500 ${i <= step ? 'w-8 bg-[#111111] shadow-[0_0_8px_rgba(201,169,110,0.5)]' : 'w-4 bg-gray-200 dark:bg-gray-800'}`} />
             ))}
           </div>
         </div>
@@ -143,7 +143,7 @@ export function FragranceQuiz() {
                     <h3 className="font-headline font-bold text-lg text-gray-900 dark:text-white">Pour Femme</h3>
                     <p className="text-sm text-muted-foreground">Fragrances féminines & élégantes</p>
                   </div>
-                  {answers.gender === 'femme' && <Check className="text-[#c9a96e] w-6 h-6" />}
+                  {answers.gender === 'femme' && <Check className="text-[#111111] w-6 h-6" />}
                 </button>
                 <button onClick={() => handleSelect('gender', 'homme')} className={getBtnClass(answers.gender === 'homme')}>
                   <span className="text-3xl md:text-4xl">👨</span>
@@ -151,7 +151,7 @@ export function FragranceQuiz() {
                     <h3 className="font-headline font-bold text-lg text-gray-900 dark:text-white">Pour Homme</h3>
                     <p className="text-sm text-muted-foreground">Fragrances masculines & charismatiques</p>
                   </div>
-                  {answers.gender === 'homme' && <Check className="text-[#c9a96e] w-6 h-6" />}
+                  {answers.gender === 'homme' && <Check className="text-[#111111] w-6 h-6" />}
                 </button>
                 <button onClick={() => handleSelect('gender', 'mixte')} className={getBtnClass(answers.gender === 'mixte')}>
                   <span className="text-3xl md:text-4xl">✨</span>
@@ -159,7 +159,7 @@ export function FragranceQuiz() {
                     <h3 className="font-headline font-bold text-lg text-gray-900 dark:text-white">Pour Moi (Mixte)</h3>
                     <p className="text-sm text-muted-foreground">Créations unisexes & intemporelles</p>
                   </div>
-                  {answers.gender === 'mixte' && <Check className="text-[#c9a96e] w-6 h-6" />}
+                  {answers.gender === 'mixte' && <Check className="text-[#111111] w-6 h-6" />}
                 </button>
               </div>
             </motion.div>
@@ -251,8 +251,8 @@ export function FragranceQuiz() {
               {isCalculating ? (
                 <div className="py-24 flex flex-col items-center gap-8">
                   <div className="relative">
-                    <div className="absolute inset-0 bg-[#c9a96e]/20 blur-xl rounded-full animate-pulse" />
-                    <RefreshCw className="w-16 h-16 text-[#c9a96e] animate-spin relative z-10" />
+                    <div className="absolute inset-0 bg-[#111111]/20 blur-xl rounded-full animate-pulse" />
+                    <RefreshCw className="w-16 h-16 text-[#111111] animate-spin relative z-10" />
                   </div>
                   <div>
                     <h2 className="text-2xl font-headline font-bold text-gray-900 dark:text-white mb-2">Analyse olfactive en cours...</h2>
@@ -282,12 +282,12 @@ export function FragranceQuiz() {
                         return (
                           <div key={res.product.id} className="relative group">
                             {i === 0 && (
-                              <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-20 bg-gradient-to-r from-[#c9a96e] to-[#b8944e] text-[#0f1726] text-[10px] font-bold px-4 py-1.5 rounded-full uppercase tracking-widest shadow-lg shadow-[#c9a96e]/30">
+                              <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-20 bg-gradient-to-r from-[#111111] to-[#b8944e] text-[#0f1726] text-[10px] font-bold px-4 py-1.5 rounded-full uppercase tracking-widest shadow-lg shadow-[#111111]/30">
                                 Match Parfait
                               </div>
                             )}
                             <ProductCard product={res.product} />
-                            <div className="absolute -top-3 -right-3 z-20 bg-white dark:bg-black border-2 border-[#c9a96e] text-[#c9a96e] font-bold text-xs px-2.5 py-1 rounded-full shadow-lg">
+                            <div className="absolute -top-3 -right-3 z-20 bg-white dark:bg-black border-2 border-[#111111] text-[#111111] font-bold text-xs px-2.5 py-1 rounded-full shadow-lg">
                               {matchPercentage}%
                             </div>
                           </div>
@@ -297,7 +297,7 @@ export function FragranceQuiz() {
                   </div>
 
                   <div className="pt-8 border-t mt-4 flex flex-col sm:flex-row gap-4 justify-center items-center">
-                    <Button asChild size="lg" className="bg-[#c9a96e] text-[#0f1726] hover:bg-[#b8944e] font-bold px-8 rounded-full tracking-widest uppercase w-full sm:w-auto">
+                    <Button asChild size="lg" className="bg-[#111111] text-[#0f1726] hover:bg-[#b8944e] font-bold px-8 rounded-full tracking-widest uppercase w-full sm:w-auto">
                       <a href="/shop/all">Toute la collection</a>
                     </Button>
                     <Button onClick={resetQuiz} variant="ghost" size="lg" className="rounded-full text-muted-foreground hover:text-foreground w-full sm:w-auto">
