@@ -27,7 +27,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
     const stockNote = getStockNote(product.stock);
     const { isInWishlist, toggleWishlist } = useWishlist();
     const isFavorite = isInWishlist(product.id);
-    // Visuel « notes olfactives » en image principale ; la photo du flacon apparaît au survol.
+    // Photo du flacon par défaut ; le visuel « notes olfactives » apparaît au survol.
     const keyVisual = getKeyVisual(product.slug);
 
     const handleWishlistClick = (e: React.MouseEvent) => {
@@ -40,32 +40,26 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
         <div className="storefront-product product-container group flex flex-col h-full min-w-0">
             <Link href={`/parfum/${product.slug}`} className="flex flex-col flex-grow">
                 <div className="storefront-product-photo relative aspect-[4/5] w-full overflow-hidden bg-[#efefef]">
-                    {keyVisual ? (
-                        <>
-                            <Image
-                                src={keyVisual.portrait}
-                                alt={`Parfum ${product.brand.name} ${product.name} entouré de ses notes olfactives`}
-                                fill
-                                sizes="(max-width: 1024px) 48vw, 24vw"
-                                priority={priority}
-                                className="object-cover transition-opacity duration-500 group-hover:opacity-0"
-                            />
-                            <div className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true">
-                                <ProductImage
-                                    alt=""
-                                    images={product.images}
-                                    sizes="(max-width: 1024px) 48vw, 24vw"
-                                    className="object-contain p-6 sm:p-8 mix-blend-multiply"
-                                />
-                            </div>
-                        </>
-                    ) : (
-                        <ProductImage
-                            alt={`Parfum ${product.brand.name} ${product.name} - ${product.volumeMl}ml`}
-                            images={product.images}
+                    <ProductImage
+                        alt={`Parfum ${product.brand.name} ${product.name} - ${product.volumeMl}ml`}
+                        images={product.images}
+                        sizes="(max-width: 1024px) 48vw, 24vw"
+                        className={cn(
+                            'object-contain p-6 sm:p-8 mix-blend-multiply',
+                            keyVisual
+                                ? 'transition-opacity duration-500 group-hover:opacity-0'
+                                : 'transition-transform duration-700 group-hover:scale-[1.04]',
+                        )}
+                        priority={priority}
+                    />
+                    {keyVisual && (
+                        <Image
+                            src={keyVisual.portrait}
+                            alt=""
+                            aria-hidden="true"
+                            fill
                             sizes="(max-width: 1024px) 48vw, 24vw"
-                            className="object-contain p-6 sm:p-8 mix-blend-multiply transition-transform duration-700 group-hover:scale-[1.04]"
-                            priority={priority}
+                            className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                         />
                     )}
 

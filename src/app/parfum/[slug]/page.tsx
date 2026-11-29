@@ -115,9 +115,12 @@ export default function ProductPage({ params }: Props) {
   }
 
   const relatedProducts = getSmartRelatedProducts(product, 4);
-  // Visuel « notes olfactives » (Google Flow) : en tête de galerie et dans la section Notes.
+  // Visuel « notes olfactives » (Google Flow) : 2e image de la galerie et section Notes.
   const keyVisual = getKeyVisual(product.slug);
-  const galleryImages = keyVisual ? [keyVisual.portrait, ...product.images] : product.images;
+  // Photo du flacon en image principale, visuel « notes olfactives » juste après.
+  const galleryImages = keyVisual
+    ? [...product.images.slice(0, 1), keyVisual.portrait, ...product.images.slice(1)]
+    : product.images;
 
   const extractedNotes =
     !product.topNotes && !product.heartNotes && !product.baseNotes
