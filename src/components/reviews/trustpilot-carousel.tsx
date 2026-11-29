@@ -45,7 +45,7 @@ function ReviewCard({ review }: { review: TrustpilotReviewItem }) {
       href={review.url ?? TRUSTPILOT_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="snap-start shrink-0 w-[82%] sm:w-[46%] lg:w-[calc((100%-4*1.5rem)/5)] min-w-[240px] bg-[#f5f5f7] p-5 flex flex-col text-left hover:bg-[#eeeef1] transition-colors"
+      className="snap-start shrink-0 w-[82%] sm:w-[46%] lg:w-[calc((100%-3*1.5rem)/4)] min-w-[240px] bg-[#f5f5f7] p-5 flex flex-col text-left hover:bg-[#eeeef1] transition-colors"
     >
       <div className="flex items-center gap-2 mb-3">
         <Stars rating={review.rating} />
