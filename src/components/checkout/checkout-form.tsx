@@ -150,14 +150,14 @@ export function CheckoutForm({
           <div className="space-y-4 rounded-none border border-[#d4d4d4] bg-white p-5 sm:p-6 [&_label]:text-xs [&_label]:font-normal [&_label]:text-[#0a0a0a] [&_input]:h-12 [&_input]:rounded-none [&_input]:border-[#d4d4d4] [&_input]:bg-white [&_input]:text-[15px] [&_input:focus-visible]:ring-0 [&_input:focus-visible]:border-[#0a0a0a] [&_button[role=combobox]]:h-12 [&_button[role=combobox]]:rounded-none [&_button[role=combobox]]:border-[#d4d4d4]">
             <div className="border-b border-[#eeeeee] pb-3">
               <h2 className="text-sm font-semibold tracking-wide uppercase text-[#0a0a0a]">
-                1. Vos coordonnées &amp; adresse de facturation
+                1. Vos coordonnées
               </h2>
               <p className="text-xs text-[#666666] mt-0.5">
                 Vos coordonnées seront mémorisées pour vos prochaines commandes en 1 clic.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-4">
               <FormField
                 control={form.control}
                 name="firstName"

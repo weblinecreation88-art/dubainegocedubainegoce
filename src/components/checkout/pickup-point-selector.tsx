@@ -235,8 +235,8 @@ export function PickupPointSelector({
         </Card>
       )}
 
-      {/* 2. Barre de recherche de code postal */}
-      {isMapVisible && (
+      {/* 2. Recherche de secours : le widget a déjà son propre champ « CP » */}
+      {widgetError && isMapVisible && (
         <div className="flex items-center gap-2 p-2 bg-muted/40 rounded-lg border">
           <MapPin className="h-4 w-4 text-accent shrink-0 ml-1" />
           <Input
