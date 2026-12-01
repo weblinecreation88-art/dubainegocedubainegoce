@@ -1,24 +1,17 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useCart } from '@/context/cart-context';
 import { Button } from '@/components/ui/button';
 import { ShoppingBag, Check } from 'lucide-react';
 import Image from 'next/image';
 import type { Product } from '@/lib/types';
 
-/** Barre d'ajout au panier fixee en bas de l'ecran sur mobile (fiche produit). */
+/** Barre d'ajout au panier fixee en bas de l'ecran sur mobile (fiche produit), visible des l'ouverture. */
 export function StickyMobileAddToCart({ product }: { product: Product }) {
-  const [isVisible, setIsVisible] = useState(false);
   const [isAdded, setIsAdded] = useState(false);
   const { addToCart } = useCart();
   const isOutOfStock = product.stock <= 0;
-
-  useEffect(() => {
-    const handleScroll = () => setIsVisible(window.scrollY > 350);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   const handleAdd = () => {
     if (isOutOfStock) return;
@@ -34,10 +27,8 @@ export function StickyMobileAddToCart({ product }: { product: Product }) {
     setTimeout(() => setIsAdded(false), 2000);
   };
 
-  if (!isVisible) return null;
-
   return (
-    <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-md border-t border-border p-3 shadow-2xl animate-in slide-in-from-bottom duration-300">
+    <div className="dn-sticky-buy md:hidden fixed bottom-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-md border-t border-border p-3 shadow-2xl animate-in slide-in-from-bottom duration-300">
       <div className="flex items-center justify-between gap-3 max-w-md mx-auto">
         <div className="flex items-center gap-2 min-w-0 flex-1">
           {product.images?.[0] && (

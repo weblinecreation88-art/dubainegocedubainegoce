@@ -19,7 +19,12 @@ body:has(.storefront-cookie) .storefront-advisor-panel { bottom: calc(var(--cook
 .storefront-header button:focus-visible,
 .storefront-footer a:focus-visible { outline: 2px solid #111111; outline-offset: 4px; }
 @media (max-width: 767px) {
-  body:has(.storefront-cookie) { --cookie-clearance: 124px; }
+  body:has(.storefront-cookie) { --cookie-clearance: 98px; }
+}
+/* Barre d'achat mobile : au-dessus du bandeau cookies, et sous le bouton conseiller. */
+@media (max-width: 767px) {
+  body:has(.storefront-cookie) .dn-sticky-buy { bottom: var(--cookie-clearance); }
+  body:has(.dn-sticky-buy) .storefront-advisor-launcher { bottom: calc(var(--cookie-clearance, 0px) + 5rem); }
 }
 @media (prefers-reduced-motion: reduce) {
   .storefront-product *, .storefront-hero * { transition: none !important; }
@@ -44,3 +49,12 @@ body[data-checkout-focus="1"] #ndkcp-15,
 body[data-checkout-focus="1"] #header,
 body[data-checkout-focus="1"] .storefront-reassurance,
 body[data-checkout-focus="1"] #footer { display: none !important; }
+
+/* Widget Mondial Relay sur mobile : carte puis liste, l'une sous l'autre (au lieu d'être superposées). */
+@media (max-width: 640px) {
+  #Zone_Widget .MRW-Results { display: flex; flex-direction: column; height: auto !important; }
+  #Zone_Widget .MRW-Map { position: relative !important; left: 0 !important; width: 100% !important; height: 220px !important; order: 1; }
+  #Zone_Widget .MRW-RList { position: static !important; display: block !important; width: 100% !important; height: 260px !important; overflow-y: auto; order: 2; }
+  #Zone_Widget .MRW-ShowList { display: none !important; }
+  #Zone_Widget .MRW-BtGeoGo { top: 8px !important; bottom: auto !important; }
+}
