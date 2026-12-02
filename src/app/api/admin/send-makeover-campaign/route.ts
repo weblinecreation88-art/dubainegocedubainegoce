@@ -153,7 +153,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const body = await request.json().catch(() => ({}));
-    const { promoCode = 'PNEUF5', dryRun = false } = body;
+    const { promoCode = '', dryRun = false } = body;
 
     // Récupérer tous les utilisateurs
     const users = await getAllUsers();
@@ -206,7 +206,7 @@ export async function POST(request: NextRequest) {
 
         const result = await sendEmailWithFallback(
           user.email,
-          'Dubai Négoce fait peau neuf - Venez nous rendre visite avec -5%',
+          'Tout a changé chez Dubaï Négoce… sauf le prix (35 €)',
           emailHtml,
           fromEmail
         );
@@ -218,7 +218,7 @@ export async function POST(request: NextRequest) {
           await logEmailSent(
             user.email,
             'makeover_campaign',
-            'Dubai Négoce fait peau neuf',
+            'Tout a changé chez Dubaï Négoce… sauf le prix (35 €)',
             result.id || '',
             promoCode,
             result.method
@@ -289,12 +289,12 @@ export async function GET(request: NextRequest) {
           'Cher client',
           testEmail,
           trendyProducts,
-          'PNEUF5'
+          ''
         );
 
         const result = await sendEmailWithFallback(
           testEmail,
-          'Dubai Négoce fait peau neuf - Venez nous rendre visite avec -5%',
+          'Tout a changé chez Dubaï Négoce… sauf le prix (35 €)',
           emailHtml,
           fromEmail
         );

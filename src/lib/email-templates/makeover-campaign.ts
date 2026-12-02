@@ -1,6 +1,6 @@
 /**
- * Template d'email pour la campagne "Dubai Négoce fait peau neuf"
- * Envoi à tous les utilisateurs inscrits avec 3 parfums tendance + code promo -5%
+ * Template d'email pour la campagne "Nouvelle identité Dubaï Négoce"
+ * Message : Tout a changé… sauf le prix unique de 35 € sur tous les parfums.
  */
 
 export interface CampaignProduct {
@@ -14,420 +14,171 @@ export interface CampaignProduct {
 
 export function renderMakeoverCampaignEmail(
   userName: string,
-  userEmail: string,
+  _userEmail: string,
   featuredProducts: CampaignProduct[],
-  promoCode: string = 'PNEUF5'
+  _promoCode: string = ''
 ): string {
-  return `
-    <!DOCTYPE html>
-    <html>
-      <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <style>
-          * { margin: 0; padding: 0; box-sizing: border-box; }
-          body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: #f5f5f5;
-          }
-          .container {
-            max-width: 700px;
-            margin: 20px auto;
-            background: white;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-          }
+  const safeName = userName?.trim() || 'cher client';
 
-          /* Header - Nouveau design plus vibrant */
-          .header {
-            background: linear-gradient(135deg, #d4145a 0%, #fbb034 50%, #d4145a 100%);
-            color: white;
-            padding: 50px 20px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-          }
-          .header::before {
-            content: '';
-          }
-          .header::after {
-            content: '';
-          }
-          .header h1 {
-            font-size: 36px;
-            margin-bottom: 10px;
-            font-weight: 700;
-            position: relative;
-            z-index: 1;
-          }
-          .header p {
-            font-size: 17px;
-            opacity: 0.98;
-            position: relative;
-            z-index: 1;
-          }
-
-          /* Content */
-          .content {
-            padding: 40px 30px;
-          }
-          .greeting {
-            font-size: 18px;
-            margin-bottom: 20px;
-            color: #222;
-          }
-          .greeting strong {
-            color: #d4145a;
-          }
-
-          /* Announcement box */
-          .announcement {
-            background: linear-gradient(135deg, rgba(212, 20, 90, 0.12) 0%, rgba(251, 176, 52, 0.12) 100%);
-            border-left: 5px solid #d4145a;
-            border-right: 3px solid #fbb034;
-            padding: 25px;
-            margin: 25px 0;
-            border-radius: 8px;
-          }
-          .announcement h2 {
-            font-size: 20px;
-            color: #d4145a;
-            margin-bottom: 12px;
-          }
-          .announcement p {
-            margin: 12px 0;
-            color: #555;
-            line-height: 1.7;
-          }
-
-          /* Tendance title */
-          .tendance-title {
-            font-size: 24px;
-            color: #222;
-            margin: 35px 0 20px 0;
-            text-align: center;
-            font-weight: 700;
-            position: relative;
-          }
-          .tendance-title::before {
-            content: '';
-          }
-          .tendance-title::after {
-            content: '';
-          }
-
-          /* Products grid */
-          .products-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 15px;
-            margin: 30px 0;
-          }
-
-          .product-card {
-            background: #f9f9f9;
-            border: 2px solid #f0e6f6;
-            border-radius: 10px;
-            overflow: hidden;
-            text-align: center;
-            transition: all 0.3s ease;
-          }
-          .product-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 16px rgba(212, 20, 90, 0.15);
-            border-color: #d4145a;
-          }
-
-          .product-image {
-            width: 100%;
-            height: 160px;
-            background: linear-gradient(135deg, #f5e6f3 0%, #ffe6f0 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-            color: #999;
-            overflow: hidden;
-            position: relative;
-          }
-          .product-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-          }
-
-          .product-info {
-            padding: 15px 10px;
-          }
-          .product-brand {
-            font-size: 11px;
-            color: #d4145a;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-bottom: 5px;
-            font-weight: 700;
-          }
-          .product-name {
-            font-size: 13px;
-            font-weight: 600;
-            color: #222;
-            margin-bottom: 8px;
-            line-height: 1.3;
-            min-height: 26px;
-          }
-          .product-price {
-            font-size: 18px;
-            font-weight: 700;
-            color: #d4145a;
-            margin-bottom: 10px;
-          }
-          .product-cta {
-            display: inline-block;
-            background: linear-gradient(135deg, #d4145a 0%, #c00d4d 100%);
-            color: white;
-            padding: 9px 14px;
-            text-decoration: none;
-            border-radius: 5px;
-            font-size: 11px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-          }
-          .product-cta:hover {
-            transform: scale(1.05);
-            box-shadow: 0 4px 8px rgba(212, 20, 90, 0.3);
-          }
-
-          /* Promo code section */
-          .promo-section {
-            background: linear-gradient(135deg, #d4145a 0%, #c00d4d 100%);
-            color: white;
-            padding: 30px;
-            border-radius: 10px;
-            text-align: center;
-            margin: 35px 0;
-          }
-          .promo-title {
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 15px;
-          }
-          .promo-code-box {
-            background: rgba(255, 255, 255, 0.15);
-            border: 2px dashed white;
-            padding: 15px;
-            border-radius: 6px;
-            margin: 15px 0;
-          }
-          .promo-code {
-            font-size: 32px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            font-family: 'Courier New', monospace;
-            color: #fff;
-            margin: 10px 0;
-          }
-          .promo-description {
-            font-size: 13px;
-            opacity: 0.95;
-          }
-
-          /* CTA Section */
-          .cta-section {
-            text-align: center;
-            margin: 30px 0;
-            padding: 20px;
-          }
-          .cta-button {
-            display: inline-block;
-            background: linear-gradient(135deg, #d4145a 0%, #c00d4d 100%);
-            color: white;
-            padding: 16px 50px;
-            text-decoration: none;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 16px;
-            transition: all 0.3s ease;
-          }
-          .cta-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 16px rgba(212, 20, 90, 0.3);
-          }
-
-          /* Footer */
-          .footer {
-            background: #333;
-            color: white;
-            padding: 25px;
-            text-align: center;
-            font-size: 12px;
-          }
-          .footer a {
-            color: #fbb034;
-            text-decoration: none;
-          }
-          .footer-divider {
-            margin: 12px 0;
-            opacity: 0.5;
-          }
-
-          /* Responsive */
-          @media (max-width: 600px) {
-            .products-grid {
-              grid-template-columns: 1fr;
-            }
-            .content {
-              padding: 25px 20px;
-            }
-            .header h1 {
-              font-size: 28px;
-            }
-            .promo-code {
-              font-size: 24px;
-            }
-          }
-        </style>
-      </head>
-      <body>
-        <div class="container">
-          <!-- Header -->
-          <div class="header">
-            <h1>Dubai Négoce fait peau neuf!</h1>
-            <p>Venez nous rendre visite en ce moment</p>
-          </div>
-
-          <!-- Content -->
-          <div class="content">
-            <!-- Greeting -->
-            <div class="greeting">
-              Bonjour <strong>${userName}</strong>
-            </div>
-
-            <!-- Announcement -->
-            <div class="announcement">
-              <h2>Nouvelle ère pour Dubai Négoce</h2>
-              <p>
-                Nous avons complètement transformé notre univers pour vous offrir une meilleure expérience !
-              </p>
-              <p>
-                Venez découvrir notre nouveau design, une navigation simplifiée et une offre encore plus attrayante.
-              </p>
-              <p style="font-weight: 600; color: #d4145a;">
-                Pour fêter ça avec vous, nous vous offrons <strong>-5% sur votre première commande</strong> !
-              </p>
-            </div>
-
-            <!-- Featured products -->
-            <div class="tendance-title">
-              Les 3 Tendances du Moment
-            </div>
-
-            <div class="products-grid">
-              ${featuredProducts.map(product => {
-                // Convertir les URLs relatives en URLs absolues pour les emails
-                let imageUrl = product.image;
-                if (imageUrl && !imageUrl.startsWith('http')) {
-                  imageUrl = `https://dubainegoce.fr${imageUrl}`;
+  const productCells = featuredProducts
+    .slice(0, 3)
+    .map((product) => {
+      let imageUrl = product.image;
+      if (imageUrl && !imageUrl.startsWith('http')) {
+        imageUrl = `https://dubainegoce.fr${imageUrl}`;
+      }
+      return `
+        <td width="33.33%" valign="top" style="padding: 8px;">
+          <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background: #ffffff; border: 1px solid #e6ded1; border-radius: 6px; overflow: hidden;">
+            <tr>
+              <td align="center" style="background: #faf7f2; padding: 14px 10px; height: 150px;">
+                ${
+                  imageUrl
+                    ? `<img src="${imageUrl}" alt="${product.name}" width="120" style="display: block; max-width: 120px; max-height: 135px; width: auto; height: auto; margin: 0 auto;" />`
+                    : `<span style="color: #8c7853; font-size: 13px;">Parfum</span>`
                 }
-                return `
-                <div class="product-card">
-                  <div class="product-image">
-                    ${imageUrl ?
-                      `<img src="${imageUrl}" alt="${product.name}" />`
-                      : '<span>Parfum</span>'
-                    }
-                  </div>
-                  <div class="product-info">
-                    <div class="product-brand">${product.brand}</div>
-                    <div class="product-name">${product.name}</div>
-                    <div class="product-price">${product.price.toFixed(0)}€</div>
-                    <a href="https://dubainegoce.fr/parfum/${product.slug}" class="product-cta">
-                      Découvrir →
-                    </a>
-                  </div>
+              </td>
+            </tr>
+            <tr>
+              <td align="center" style="padding: 14px 10px 16px;">
+                <div style="font-size: 10px; color: #b8955f; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; margin-bottom: 6px;">
+                  ${product.brand}
                 </div>
-              `;
-              }).join('')}
-            </div>
+                <div style="font-size: 13px; font-weight: 600; color: #1d1a16; line-height: 1.35; min-height: 36px; margin-bottom: 8px;">
+                  ${product.name}
+                </div>
+                <div style="font-size: 16px; font-weight: 700; color: #1d1a16; margin-bottom: 12px;">
+                  ${product.price.toFixed(0)} €
+                </div>
+                <a href="https://dubainegoce.fr/parfum/${product.slug}" style="display: inline-block; background: #1d1a16; color: #ffffff; text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; padding: 9px 14px; border-radius: 3px;">
+                  Découvrir
+                </a>
+              </td>
+            </tr>
+          </table>
+        </td>
+      `;
+    })
+    .join('');
 
-            <!-- Promo Code Section -->
-            <div class="promo-section">
-              <div class="promo-title">Votre code promo exclusif</div>
-              <div class="promo-code-box">
-                <div class="promo-code">${promoCode}</div>
-                <div class="promo-description">-5% de réduction sur votre commande</div>
-              </div>
-              <p style="font-size: 12px; margin-top: 12px; opacity: 0.9;">
-                À utiliser lors du paiement - Valable sur tous les produits
-              </p>
-            </div>
+  return `<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tout a changé chez Dubaï Négoce… sauf le prix</title>
+  </head>
+  <body style="margin: 0; padding: 0; background-color: #f3ede3; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #1d1a16;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #f3ede3; padding: 28px 12px;">
+      <tr>
+        <td align="center">
+          <table width="640" cellpadding="0" cellspacing="0" border="0" style="max-width: 640px; width: 100%; background-color: #ffffff; border: 1px solid #e6ded1; border-radius: 6px; overflow: hidden;">
 
-            <!-- CTA Principal -->
-            <div class="cta-section">
-              <p style="margin-bottom: 15px; color: #666; font-size: 14px;">
-                Prêt à explorer notre nouvelle plateforme ?
-              </p>
-              <a href="https://dubainegoce.fr/shop" class="cta-button">
-                Commencer ma visite →
-              </a>
-            </div>
+            <!-- En-tête -->
+            <tr>
+              <td align="center" style="background-color: #1d1a16; padding: 40px 28px;">
+                <div style="font-family: Georgia, 'Times New Roman', serif; font-size: 28px; letter-spacing: 4px; color: #ffffff; font-weight: 500; text-transform: uppercase;">
+                  DUBAÏ NÉGOCE
+                </div>
+                <div style="font-size: 11px; letter-spacing: 2.5px; color: #b8955f; text-transform: uppercase; margin-top: 8px;">
+                  Parfums authentiques de Dubaï
+                </div>
+                <div style="width: 48px; height: 1px; background-color: #b8955f; margin: 22px auto;"></div>
+                <h1 style="font-family: Georgia, 'Times New Roman', serif; font-size: 26px; font-weight: 400; color: #ffffff; margin: 0; line-height: 1.3;">
+                  Tout a changé… sauf le prix.
+                </h1>
+              </td>
+            </tr>
 
-            <!-- Why section -->
-            <div style="margin-top: 30px; padding: 20px; background: #f9f9f9; border-radius: 8px;">
-              <p style="font-size: 14px; font-weight: 600; color: #222; margin-bottom: 12px;">
-                Pourquoi vous allez adorer la nouvelle version:
-              </p>
-              <p style="font-size: 13px; color: #666; margin: 8px 0;">
-                • <strong>Interface plus intuitive</strong> - Trouvez vos parfums préférés en un clin d'œil
-              </p>
-              <p style="font-size: 13px; color: #666; margin: 8px 0;">
-                • <strong>Recommandations personnalisées</strong> - Basées sur vos goûts et historique
-              </p>
-              <p style="font-size: 13px; color: #666; margin: 8px 0;">
-                • <strong>Livraison toujours en 48h</strong> - Partout en France métropolitaine
-              </p>
-              <p style="font-size: 13px; color: #666; margin: 8px 0;">
-                • <strong>Tarifs fixes toujours</strong> - 35€ tous nos parfums, sans augmentation
-              </p>
-            </div>
+            <!-- Corps -->
+            <tr>
+              <td style="padding: 36px 32px 20px;">
+                <p style="font-size: 16px; color: #1d1a16; margin: 0 0 16px;">
+                  Bonjour <strong>${safeName}</strong>,
+                </p>
+                <p style="font-size: 15px; color: #4a443c; line-height: 1.7; margin: 0 0 16px;">
+                  Merci encore pour votre confiance chez <strong>Dubaï Négoce</strong>. Aujourd'hui, nous sommes ravis de vous dévoiler notre <strong>nouvelle identité</strong> : un site plus clair, plus fluide et plus élégant, entièrement repensé pour vous aider à trouver votre prochain parfum en quelques secondes.
+                </p>
 
-            <!-- Support section -->
-            <div style="margin-top: 30px; padding: 20px; background: #fff9f3; border-radius: 8px;">
-              <p style="font-size: 14px; font-weight: 600; color: #222; margin-bottom: 12px;">
-                Des questions ?
-              </p>
-              <p style="font-size: 13px; color: #666; margin-bottom: 10px;">
-                Notre équipe est là pour vous ! Contactez-nous par email ou téléphone :
-              </p>
-              <p style="font-size: 13px; color: #555; margin: 8px 0;">
-                <a href="mailto:contact@dubainegoce.fr" style="color: #d4145a; text-decoration: none; font-weight: 500;">contact@dubainegoce.fr</a>
-              </p>
-              <p style="font-size: 13px; color: #555; margin: 8px 0;">
-                <a href="tel:+33780299333" style="color: #d4145a; text-decoration: none; font-weight: 500;">07 80 29 93 33</a>
-              </p>
-            </div>
-          </div>
+                <!-- Encart Prix Unique 35 € -->
+                <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #faf7f2; border: 1px solid #e6ded1; border-radius: 6px; margin: 26px 0;">
+                  <tr>
+                    <td align="center" style="padding: 28px 20px;">
+                      <div style="font-size: 11px; letter-spacing: 2px; color: #b8955f; text-transform: uppercase; font-weight: 700; margin-bottom: 8px;">
+                        Notre promesse reste intacte
+                      </div>
+                      <div style="font-family: Georgia, 'Times New Roman', serif; font-size: 46px; font-weight: 700; color: #1d1a16; line-height: 1;">
+                        35 €
+                      </div>
+                      <div style="font-size: 14px; font-weight: 600; color: #1d1a16; text-transform: uppercase; letter-spacing: 1px; margin-top: 10px;">
+                        Prix unique sur tous nos parfums
+                      </div>
+                      <p style="font-size: 13px; color: #5d564c; margin: 10px 0 0; line-height: 1.6;">
+                        Lattafa · Maison Alhambra · French Avenue · Fragrance World · Paris Corner · Ard Al Zaafaran
+                      </p>
+                    </td>
+                  </tr>
+                </table>
 
-          <!-- Footer -->
-          <div class="footer">
-            <p style="font-size: 13px; margin-bottom: 10px;">
-              © 2026 DubaiNegoce - Tous droits réservés
-            </p>
-            <div class="footer-divider">|</div>
-            <p>
-              Vous recevez cet email car vous êtes un client de DubaiNegoce.<br>
-              <a href="https://dubainegoce.fr/mentions-legales">Mentions légales</a> •
-              <a href="https://dubainegoce.fr/terms">Conditions générales</a>
-            </p>
-            <div class="footer-divider">|</div>
-            <p style="margin-top: 10px;">
-              Bienvenue dans la nouvelle ère de Dubai Négoce !
-            </p>
-          </div>
-        </div>
-      </body>
-    </html>
-  `;
+                <!-- CTA Principal -->
+                <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin: 24px 0 32px;">
+                  <tr>
+                    <td align="center">
+                      <a href="https://dubainegoce.fr" style="display: inline-block; background-color: #b8955f; color: #ffffff; text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 15px 36px; border-radius: 3px;">
+                        Découvrir la nouvelle boutique →
+                      </a>
+                    </td>
+                  </tr>
+                </table>
+
+                <!-- Sélection du moment -->
+                <h2 style="font-family: Georgia, 'Times New Roman', serif; font-size: 22px; font-weight: 500; color: #1d1a16; text-align: center; margin: 8px 0 18px;">
+                  Nos 3 incontournables du moment
+                </h2>
+
+                <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 24px;">
+                  <tr>
+                    ${productCells}
+                  </tr>
+                </table>
+
+                <!-- Réassurance -->
+                <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #faf7f2; border-top: 1px solid #e6ded1; border-bottom: 1px solid #e6ded1; margin: 24px 0;">
+                  <tr>
+                    <td style="padding: 18px 20px; font-size: 13px; color: #4a443c; line-height: 1.8;">
+                      <strong>✓ 100 % authentiques</strong> — Flacons neufs sous blister scellé officiel<br />
+                      <strong>✓ Expédiés depuis la France</strong> — Préparation rapide en 24/48h<br />
+                      <strong>✓ Livraison Mondial Relay offerte dès 2 parfums</strong> (dès 4,10 € sinon)
+                    </td>
+                  </tr>
+                </table>
+
+                <p style="font-size: 14px; color: #4a443c; line-height: 1.7; margin: 20px 0 0;">
+                  Au plaisir de vous retrouver très bientôt sur <a href="https://dubainegoce.fr" style="color: #b8955f; font-weight: 600; text-decoration: none;">dubainegoce.fr</a>,<br />
+                  <strong>L'équipe Dubaï Négoce</strong>
+                </p>
+              </td>
+            </tr>
+
+            <!-- Pied de page -->
+            <tr>
+              <td align="center" style="background-color: #1d1a16; padding: 24px 20px; color: #cfc6b8; font-size: 12px; line-height: 1.7;">
+                <div style="color: #ffffff; font-weight: 600; letter-spacing: 1px; margin-bottom: 4px;">DUBAÏ NÉGOCE</div>
+                <div>52 Rue Alphonse Durand, 78200 Mantes-la-Jolie, France</div>
+                <div>
+                  <a href="mailto:contact@dubainegoce.fr" style="color: #b8955f; text-decoration: none;">contact@dubainegoce.fr</a>
+                </div>
+                <div style="margin-top: 10px; font-size: 11px; color: #9c9284;">
+                  Vous recevez cet e-mail car vous êtes client(e) ou inscrit(e) sur dubainegoce.fr ·
+                  <a href="https://dubainegoce.fr/mentions-legales" style="color: #cfc6b8; text-decoration: underline;">Mentions légales</a>
+                </div>
+              </td>
+            </tr>
+
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>`;
 }

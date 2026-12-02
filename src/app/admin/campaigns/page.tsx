@@ -124,34 +124,23 @@ export default function CampaignsPage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Mail className="h-5 w-5 text-pink-600" />
-            🌹 Dubai Négoce fait peau neuf
+            <Mail className="h-5 w-5 text-amber-700" />
+            ✨ Nouvelle identité Dubaï Négoce — Prix unique 35 €
           </CardTitle>
           <CardDescription>
-            Présenter le nouveau design et offrir -5% de réduction aux clients existants
+            Annoncer la nouvelle identité plus claire à vos anciens clients : tout a changé, sauf le prix unique de 35 € sur tous les parfums
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           {/* Configuration */}
           <div className="space-y-4 p-4 bg-muted/50 rounded-lg">
-            <div>
-              <Label htmlFor="promo-code">Code promo</Label>
-              <Input
-                id="promo-code"
-                value={promoCode}
-                onChange={(e) => setPromoCode(e.target.value)}
-                placeholder="Ex: PNEUF5"
-                className="mt-1"
-              />
-            </div>
-
             <div className="pt-2">
-              <h4 className="font-semibold mb-3 text-sm">Contenu de la campagne:</h4>
+              <h4 className="font-semibold mb-3 text-sm">Contenu de la campagne :</h4>
               <ul className="text-sm text-muted-foreground space-y-2">
-                <li>✅ Annonce du nouveau design</li>
-                <li>✅ 3 parfums tendance sélectionnés</li>
-                <li>✅ Code promo -5%: <Badge variant="secondary">{promoCode}</Badge></li>
-                <li>✅ CTA vers la boutique</li>
+                <li>✅ Annonce de la nouvelle identité plus claire et fluide</li>
+                <li>✅ Mise en avant du <strong>prix unique de 35 €</strong> sur tous les parfums (sans code promo)</li>
+                <li>✅ 3 parfums incontournables du moment</li>
+                <li>✅ Bouton direct vers dubainegoce.fr</li>
               </ul>
             </div>
           </div>
