@@ -7,6 +7,7 @@ import { getProducts } from '@/lib/data';
 import { recommendPerfumes, type AdvisorAnswers, type AdvisorRecommendation } from '@/lib/perfume-advisor';
 import Stripe from 'stripe';
 import { sendEmail, isEmailConfigured } from '@/lib/email';
+import { ADMIN_EMAIL_LIST } from '@/lib/admin-emails';
 import { z } from 'zod';
 
 // NOTE: firestore is NOT imported at module level to prevent firebase-admin from being bundled into client code.
@@ -328,16 +329,143 @@ export async function processSuccessfulOrder(sessionId: string): Promise<{ succe
           // Ne pas bloquer le succès de la commande pour une erreur d'email :
           // le paiement est encaissé et la commande est déjà enregistrée.
           console.error(`[processSuccessfulOrder] ERREUR lors de l'envoi de l'e-mail à ${userEmail}: ${emailResult.error}`);
-          return { success: true, message: `Commande enregistrée, mais l'envoi de l'e-mail a échoué: ${emailResult.error}` };
         }
       }
     }
+
+    // --- Alerte immédiate vendeur (E-mail admin + WhatsApp optionnel) ---
+    await sendAdminOrderAlert(orderData, session.id);
 
     return { success: true };
 
   } catch (error: any) {
     console.error('[processSuccessfulOrder] ERREUR CRITIQUE lors du traitement de la commande:', error);
     return { success: false, message: error.message || 'Erreur serveur interne.' };
+  }
+}
+
+/**
+ * Envoie une alerte immédiate aux administrateurs (Email via Brevo + WhatsApp
+ * optionnel via CallMeBot) dès qu'une commande est payée.
+ * Ne lève jamais d'erreur pour ne jamais bloquer la validation de commande.
+ */
+async function sendAdminOrderAlert(orderData: Order, sessionId: string): Promise<void> {
+  const shortId = sessionId.substring(0, 8);
+  const totalStr = `${orderData.totalAmount.toFixed(2)} €`;
+  const customerName = orderData.customerName || 'Client(e)';
+
+  const itemsText = orderData.orderItems
+    .map((item) => `• ${item.name} x${item.quantity} (${item.itemPrice.toFixed(2)} €)`)
+    .join('\n');
+
+  const itemsHtml = orderData.orderItems
+    .map(
+      (item) => `
+        <tr>
+          <td style="padding: 8px; border: 1px solid #e6ded1;">${item.name}</td>
+          <td style="padding: 8px; border: 1px solid #e6ded1; text-align: center;">${item.quantity}</td>
+          <td style="padding: 8px; border: 1px solid #e6ded1; text-align: right;">${item.itemPrice.toFixed(2)} €</td>
+        </tr>`
+    )
+    .join('');
+
+  const deliveryLabel =
+    orderData.shippingMethod === 'mondial-relay'
+      ? `Mondial Relay${orderData.pickupPoint ? ` — ${orderData.pickupPoint.name} (${orderData.pickupPoint.address}, ${orderData.pickupPoint.postalCode} ${orderData.pickupPoint.city})` : ''}`
+      : orderData.shippingMethod === 'colissimo'
+        ? 'Colissimo (domicile)'
+        : orderData.shippingMethod || 'Non précisé';
+
+  const addr = orderData.shippingAddress;
+  const addressStr = addr
+    ? [addr.line1, addr.line2, [addr.postalCode, addr.city].filter(Boolean).join(' '), addr.country]
+        .filter(Boolean)
+        .join(', ')
+    : '';
+
+  // 1. Alerte E-mail via Brevo
+  if (isEmailConfigured()) {
+    const alertRecipients = (process.env.ADMIN_ALERT_EMAILS || '')
+      .split(',')
+      .map((e) => e.trim())
+      .filter(Boolean);
+    const recipients = alertRecipients.length > 0 ? alertRecipients : ADMIN_EMAIL_LIST;
+
+    if (recipients.length > 0) {
+      const adminHtml = `
+        <div style="font-family: Arial, sans-serif; color: #1d1a16; max-width: 600px;">
+          <h1 style="color: #b8955f; margin-bottom: 8px;">🎉 Nouvelle vente : ${totalStr}</h1>
+          <p style="margin-top: 0; color: #5d564c;">Commande <strong>#${shortId}</strong> payée à l'instant sur DubaiNegoce.</p>
+
+          <div style="background: #faf7f2; border: 1px solid #e6ded1; padding: 14px; border-radius: 6px; margin: 16px 0;">
+            <p style="margin: 4px 0;"><strong>Client :</strong> ${customerName}</p>
+            <p style="margin: 4px 0;"><strong>Email :</strong> ${orderData.customerEmail || 'Non renseigné'}</p>
+            <p style="margin: 4px 0;"><strong>Téléphone :</strong> ${orderData.customerPhone || 'Non renseigné'}</p>
+            <p style="margin: 4px 0;"><strong>Livraison :</strong> ${deliveryLabel}</p>
+            ${addressStr ? `<p style="margin: 4px 0;"><strong>Adresse :</strong> ${addressStr}</p>` : ''}
+            ${orderData.promoCode ? `<p style="margin: 4px 0;"><strong>Code promo :</strong> ${orderData.promoCode}</p>` : ''}
+          </div>
+
+          <table style="width: 100%; border-collapse: collapse; margin: 16px 0;">
+            <thead>
+              <tr style="background: #f3ede3;">
+                <th style="padding: 8px; border: 1px solid #e6ded1; text-align: left;">Produit</th>
+                <th style="padding: 8px; border: 1px solid #e6ded1; text-align: center;">Qté</th>
+                <th style="padding: 8px; border: 1px solid #e6ded1; text-align: right;">Prix</th>
+              </tr>
+            </thead>
+            <tbody>${itemsHtml}</tbody>
+          </table>
+
+          <p style="font-size: 18px;"><strong>Total encaissé : ${totalStr}</strong></p>
+
+          <p style="margin-top: 24px;">
+            <a href="${appUrl}/admin/orders" style="display: inline-block; background: #1d1a16; color: #ffffff; padding: 12px 20px; text-decoration: none; border-radius: 4px; font-weight: bold;">
+              Voir la commande dans l'Admin →
+            </a>
+          </p>
+        </div>
+      `;
+
+      const res = await sendEmail({
+        to: recipients,
+        subject: `🎉 Nouvelle vente DubaiNegoce : ${totalStr} (#${shortId})`,
+        html: adminHtml,
+        replyTo: orderData.customerEmail || undefined,
+      });
+
+      if (res.success) {
+        console.log(`[sendAdminOrderAlert] Alerte vente envoyée par email à ${recipients.join(', ')}`);
+      } else {
+        console.error(`[sendAdminOrderAlert] Échec envoi alerte email : ${res.error}`);
+      }
+    }
+  }
+
+  // 2. Alerte WhatsApp instantanée (optionnelle via CallMeBot si configurée)
+  const waPhone = process.env.WHATSAPP_ALERT_PHONE?.trim();
+  const waKey = process.env.WHATSAPP_CALLMEBOT_APIKEY?.trim();
+  if (waPhone && waKey) {
+    try {
+      const msg = [
+        `🎉 NOUVELLE VENTE DUBAÏ NÉGOCE : ${totalStr}`,
+        `Commande #${shortId}`,
+        `Client : ${customerName} (${orderData.customerPhone || orderData.customerEmail || '-'})`,
+        `Livraison : ${deliveryLabel}`,
+        itemsText,
+        `Admin : ${appUrl}/admin/orders`,
+      ].join('\n');
+
+      const waUrl = `https://api.callmebot.com/whatsapp.php?phone=${encodeURIComponent(waPhone)}&text=${encodeURIComponent(msg)}&apikey=${encodeURIComponent(waKey)}`;
+      const waRes = await fetch(waUrl);
+      if (waRes.ok) {
+        console.log(`[sendAdminOrderAlert] Alerte WhatsApp envoyée à ${waPhone}`);
+      } else {
+        console.error(`[sendAdminOrderAlert] Échec alerte WhatsApp (${waRes.status})`);
+      }
+    } catch (waErr) {
+      console.error('[sendAdminOrderAlert] Erreur réseau alerte WhatsApp :', waErr);
+    }
   }
 }
 

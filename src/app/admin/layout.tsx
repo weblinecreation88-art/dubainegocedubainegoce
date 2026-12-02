@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { useAuth, useUser } from '@/firebase';
 import { signOut } from 'firebase/auth';
 import { BarChart3, LogOut, Menu, X } from 'lucide-react';
@@ -14,19 +14,33 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   const router = useRouter();
+  const pathname = usePathname();
   const auth = useAuth();
   const { user, isUserLoading } = useUser();
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const isLoginPage = pathname === '/admin/login';
 
   useEffect(() => {
     // If user is still loading, don't redirect yet
     if (isUserLoading) return;
 
+    if (isLoginPage) {
+      if (user && isAdminEmail(user.email)) {
+        router.push('/admin');
+      }
+      return;
+    }
+
     // If no user or not admin email, redirect to login
     if (!user || !isAdminEmail(user.email)) {
       router.push('/admin/login');
     }
-  }, [user, isUserLoading, router]);
+  }, [user, isUserLoading, isLoginPage, router]);
+
+  // Render login page directly without the admin shell or auth guard
+  if (isLoginPage) {
+    return <>{children}</>;
+  }
 
   const handleSignOut = async () => {
     if (auth) {
